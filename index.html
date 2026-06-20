@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ИМПУЛЬС">
+    <title>ИМПУЛЬС AI — v4.2</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogItCY0JzQr9Ca0KPQm9Cc0KEgQUkiLAogICJzaG9ydF9uYW1lIjogItCY0JzQr9Ca0KPQm9Cc0KEiLAogICJkZXNjcmlwdGlvbiI6ICJBSSDQv9GA0L7Qs9C90L7Qt9C40YDQvtCy0LDQvdC40LUg0LHQsNGB0LrQtdGC0L7Qu9GM0L3Ri9GFINGC0L7RgtCw0LvQvtCyIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwODA4MGYiLAogICJ0aGVtZV9jb2xvciI6ICI3YzZlZmYiLAogICJpY29ucyI6IFtdCn0=">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        :root{--bg:#08080f;--bg-card:#12121e;--border:rgba(255,255,255,0.06);--text:#f0f0fa;--text-secondary:rgba(255,255,255,0.7);--text-muted:rgba(255,255,255,0.3);--accent:#7c6eff;--accent-glow:rgba(124,110,255,0.2);--green:#34d399;--green-bg:rgba(52,211,153,0.1);--red:#f87171;--yellow:#fbbf24;--radius:12px;--shadow:0 4px 24px rgba(0,0,0,0.4);--spring:cubic-bezier(0.34,1.56,0.64,1);transition:all 0.3s ease}
+        .theme-white{--bg:#f0f0f6;--bg-card:#ffffff;--border:rgba(0,0,0,0.06);--text:#1a1a2e;--text-secondary:rgba(0,0,0,0.6);--text-muted:rgba(0,0,0,0.25);--shadow:0 4px 24px rgba(0,0,0,0.08)}
+        body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;padding-bottom:120px;transition:background 0.3s ease;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+        .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow);transition:all 0.3s ease}
+        .header{padding:44px 16px 16px;background:var(--bg-card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+        .logo{font-family:'Courier New',Courier,monospace;font-size:10px;color:var(--text-muted);letter-spacing:4px;text-transform:uppercase}
+        .logo span{color:var(--accent)}
+        .title{font-size:24px;font-weight:700;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--text)30%,var(--accent)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .title-ai{font-size:10px;color:#fff;background:linear-gradient(135deg,var(--accent),#a78bfa);padding:4px 14px;border-radius:20px;font-weight:600;box-shadow:0 0 30px var(--accent-glow);display:inline-block;margin-left:8px}
+        .title-api{font-size:8px;color:var(--green);background:var(--green-bg);padding:2px 10px;border-radius:12px;margin-left:6px;font-weight:600}
+        .acc-bar{display:flex;align-items:center;gap:16px;margin-top:12px}
+        .acc-num{font-family:'Courier New',Courier,monospace;font-size:30px;font-weight:700;color:var(--text-muted);transition:all 0.5s ease}
+        .acc-num.high{color:var(--green)}
+        .acc-num.medium{color:var(--yellow)}
+        .acc-num.low{color:var(--red)}
+        .acc-label{font-size:10px;color:var(--text-secondary);letter-spacing:1.5px;text-transform:uppercase}
+        .acc-sub{font-size:10px;color:var(--text-muted)}
+        .tabs{display:flex;gap:4px;padding:6px 8px;background:var(--bg-card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:90;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+        .tabs::-webkit-scrollbar{display:none}
+        .tab{flex:1;min-width:44px;padding:8px 4px;text-align:center;font-size:9px;font-weight:600;color:var(--text-secondary);cursor:pointer;border-radius:8px;transition:all 0.3s var(--spring);white-space:nowrap;background:transparent;border:none;position:relative;-webkit-touch-callout:none}
+        .tab .icon{display:block;font-size:16px;margin-bottom:2px}
+        .tab.active{background:rgba(124,110,255,0.1);color:var(--accent);border:1px solid rgba(124,110,255,0.2)}
+        .tab.active::after{content:'';position:absolute;bottom:-1px;left:25%;right:25%;height:2px;background:var(--accent);border-radius:2px;box-shadow:0 0 20px var(--accent-glow)}
+        .page{display:none;padding:12px;max-width:600px;margin:0 auto}
+        .page.active{display:block;animation:fadeIn 0.4s var(--spring)}
+        @keyframes fadeIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+        .inp{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'Courier New',Courier,monospace;font-size:14px;outline:none;transition:all 0.3s ease;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+        .inp:focus{border-color:var(--accent);box-shadow:0 0 30px var(--accent-glow)}
+        .inp::placeholder{color:var(--text-muted);font-size:12px}
+        .inp-select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.3)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;cursor:pointer}
+        .label{font-size:10px;color:var(--text-secondary);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;display:block}
+        .field{margin-bottom:10px}
+        .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .q-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;width:100%;overflow:hidden}
+        .q-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;min-width:0}
+        .q-label{font-size:9px;color:var(--text-muted);letter-spacing:1px;margin-bottom:6px}
+        .q-inputs{display:flex;gap:6px;width:100%}
+        .q-inp{flex:1;min-width:0;width:100%;max-width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 4px;color:var(--text);font-family:'Courier New',Courier,monospace;font-size:14px;text-align:center;outline:none;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+        .q-inp:focus{border-color:var(--accent);box-shadow:0 0 20px var(--accent-glow)}
+        .q-inp::placeholder{color:var(--text-muted);font-size:10px}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.3s var(--spring);box-shadow:var(--shadow);width:100%;-webkit-touch-callout:none}
+        .btn:active{transform:scale(0.96)}
+        .btn.accent{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 30px var(--accent-glow)}
+        .btn.accent:disabled{opacity:0.3;cursor:not-allowed;transform:none}
+        .btn.success{background:var(--green);color:#08080f;border-color:var(--green)}
+        .btn.reject{background:rgba(248,113,113,0.2);color:var(--red);border-color:rgba(248,113,113,0.3)}
+        .btn-api{background:rgba(52,211,153,0.15);color:var(--green);border-color:rgba(52,211,153,0.2)}
+        .preview{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:12px 0;display:none;box-shadow:var(--shadow)}
+        .preview.show{display:block;animation:fadeIn 0.4s var(--spring)}
+        .preview-total{font-family:'Courier New',Courier,monospace;font-size:34px;font-weight:700;background:linear-gradient(135deg,var(--text),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .preview-bet{padding:6px 18px;border-radius:12px;font-family:'Courier New',Courier,monospace;font-weight:700;font-size:16px}
+        .bet-tm{background:var(--green-bg);color:var(--green);border:1px solid rgba(52,211,153,0.2)}
+        .bet-tb{background:rgba(248,113,113,0.1);color:var(--red);border:1px solid rgba(248,113,113,0.2)}
+        .bet-skip{background:rgba(251,191,36,0.1);color:var(--yellow);border:1px solid rgba(251,191,36,0.2)}
+        .vars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 8px}
+        .var-box{background:var(--bg);border-radius:8px;padding:8px 4px;text-align:center;border:1px solid var(--border)}
+        .var-val{font-family:'Courier New',Courier,monospace;font-size:13px;font-weight:700;color:var(--accent)}
+        .var-lbl{font-size:7px;color:var(--text-muted);margin-top:2px;letter-spacing:1px}
+        .multi-line-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+        .multi-item{background:var(--bg);border-radius:8px;padding:10px;text-align:center;border:1px solid var(--border)}
+        .multi-item.main{border-color:var(--accent);background:rgba(124,110,255,0.05)}
+        .multi-item.skip{border-color:var(--yellow);background:rgba(251,191,36,0.05)}
+        .multi-bet{font-family:'Courier New',Courier,monospace;font-size:14px;font-weight:700;margin:4px 0}
+        .multi-bet.tm{color:var(--green)}
+        .multi-bet.tb{color:var(--red)}
+        .multi-bet.skip{color:var(--yellow)}
+        .multi-conf{display:flex;align-items:center;justify-content:center;gap:6px;font-size:9px;color:var(--text-secondary)}
+        .conf-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+        .conf-dot.high{background:var(--green)}
+        .conf-dot.medium{background:var(--yellow)}
+        .conf-dot.low{background:var(--red)}
+        .multi-bar-wrap{width:100%;height:3px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:6px}
+        .multi-bar{height:100%;border-radius:4px;transition:width 0.8s var(--spring)}
+        .multi-bar.high{background:var(--green)}
+        .multi-bar.medium{background:var(--yellow)}
+        .multi-bar.low{background:var(--red)}
+        .ai-card{background:var(--bg-card);border:1px solid rgba(124,110,255,0.15);border-radius:var(--radius);padding:16px 18px;margin:12px 0;display:none;box-shadow:var(--shadow)}
+        .ai-card.show{display:block;animation:fadeIn 0.5s var(--spring)}
+        .ai-card .header{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:0;background:transparent;border:none;position:relative;backdrop-filter:none}
+        .ai-card .header .icon{font-size:24px}
+        .ai-card .header .title{font-size:14px;font-weight:600;-webkit-text-fill-color:var(--text);background:none}
+        .ai-card .header .status{font-size:8px;padding:2px 12px;border-radius:100px;background:var(--green-bg);color:var(--green);margin-left:auto;font-weight:600}
+        .ai-card .header .status.medium{background:rgba(251,191,36,0.1);color:var(--yellow)}
+        .ai-card .header .status.low{background:rgba(248,113,113,0.1);color:var(--red)}
+        .ai-card .advice{font-size:13px;line-height:1.7;color:var(--text-secondary)}
+        .ai-card .confidence-wrap{margin-top:12px}
+        .ai-card .confidence-label{display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-bottom:4px}
+        .ai-card .confidence-bar{height:4px;background:var(--bg);border-radius:4px;overflow:hidden}
+        .ai-card .confidence-bar .fill{height:100%;border-radius:4px;transition:width 1s var(--spring);background:linear-gradient(90deg,var(--accent),var(--green))}
+        .ai-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+        .ai-card .tags .tag{font-size:8px;padding:3px 12px;border-radius:100px;background:var(--bg);color:var(--text-secondary);border:1px solid var(--border)}
+        .match-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+        .match-nums{display:flex;gap:6px;margin:8px 0}
+        .mnum{background:var(--bg);border-radius:8px;padding:6px;text-align:center;flex:1;border:1px solid var(--border)}
+        .mnum-val{font-family:'Courier New',Courier,monospace;font-size:13px;font-weight:700}
+        .mnum-lbl{font-size:7px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+        .stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+        .stat-box{background:var(--bg-card);border-radius:8px;padding:12px;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow)}
+        .stat-val{font-family:'Courier New',Courier,monospace;font-size:20px;font-weight:700}
+        .stat-lbl{font-size:8px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+        .theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .theme-btn{padding:12px 8px;border-radius:8px;border:2px solid var(--border);cursor:pointer;text-align:center;font-size:11px;font-weight:600;background:var(--bg-card);color:var(--text);transition:all 0.3s ease;-webkit-touch-callout:none}
+        .theme-btn.active{border-color:var(--accent);box-shadow:0 0 30px var(--accent-glow)}
+        .theme-dot{width:28px;height:28px;border-radius:50%;margin:0 auto 6px}
+        .t-dark .theme-dot{background:linear-gradient(135deg,#08080f,#7c6eff)}
+        .t-white .theme-dot{background:linear-gradient(135deg,#f0f0f6,#7c6eff)}
+        .formula-display{font-family:'Courier New',Courier,monospace;font-size:12px;color:var(--accent);background:var(--bg);padding:12px 14px;border-radius:8px;border:1px solid var(--border);line-height:1.8;word-break:break-word}
+        .dots{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:6px 16px;background:var(--bg-card);border-radius:100px;border:1px solid var(--border);box-shadow:var(--shadow);z-index:100}
+        .dots .dot{width:7px;height:7px;border-radius:50%;background:var(--text-muted);transition:all 0.4s var(--spring);cursor:pointer}
+        .dots .dot.active{background:var(--accent);transform:scale(1.5);box-shadow:0 0 20px var(--accent-glow)}
+        .daily-report-item{background:var(--bg-card);border-radius:8px;padding:12px 14px;margin-bottom:8px;border:1px solid var(--border);box-shadow:var(--shadow)}
+        .report-badge{font-size:8px;padding:2px 10px;border-radius:100px;margin-left:8px}
+        .report-badge.bet{background:var(--green-bg);color:var(--green)}
+        .report-badge.skip{background:rgba(251,191,36,0.1);color:var(--yellow)}
+        .report-badge.pass{background:var(--bg);color:var(--text-muted)}
+        .heatmap-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+        .heatmap-item{display:flex;justify-content:space-between;padding:6px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--border)}
+        .heatmap-bar{height:4px;border-radius:4px;margin-top:4px;transition:width 0.8s ease}
+        .filter-group{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+        .filter-btn{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text-secondary);font-size:10px;cursor:pointer;transition:all 0.3s ease}
+        .filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+        .toggle-wrap{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)}
+        .toggle-label{font-size:12px;color:var(--text-secondary)}
+        .toggle{width:44px;height:24px;background:var(--border);border-radius:12px;cursor:pointer;transition:all 0.3s ease;position:relative}
+        .toggle.active{background:var(--accent)}
+        .toggle .thumb{width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:all 0.3s ease}
+        .toggle.active .thumb{left:22px}
+        .chart-bars{display:flex;align-items:flex-end;gap:3px;height:70px;padding-top:8px}
+        .chart-bar{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+        .chart-bar .fill{width:100%;border-radius:4px 4px 0 0;opacity:0.7;min-height:4px;transition:height 0.6s ease}
+        .strategy-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+        .strategy-card{background:var(--bg);border-radius:8px;padding:10px;text-align:center;border:1px solid var(--border)}
+        .strategy-card.best{border-color:var(--green);background:var(--green-bg)}
+        .strategy-name{font-weight:600;font-size:12px}
+        .strategy-roi{font-family:'Courier New',Courier,monospace;font-size:18px;font-weight:700;margin:4px 0}
+        .strategy-stats{font-size:9px;color:var(--text-muted)}
+        .voice-indicator{position:fixed;bottom:80px;right:20px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 20px var(--accent-glow);cursor:pointer;z-index:99;transition:all 0.3s ease}
+        .voice-indicator:active{transform:scale(0.9)}
+        .voice-indicator.speaking{animation:pulse 0.8s ease-in-out infinite}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+        .notification-badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700}
+        .status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+        .status-dot.online{background:var(--green)}
+        .status-dot.offline{background:var(--red)}
+        .api-status{font-size:8px;padding:2px 10px;border-radius:12px;background:var(--green-bg);color:var(--green);display:inline-block}
+        .api-status.error{background:rgba(248,113,113,0.1);color:var(--red)}
+
+        @media(max-width:480px){
+            .row2{grid-template-columns:1fr}
+            .q-grid{grid-template-columns:1fr 1fr;gap:6px}
+            .q-inp{font-size:12px;padding:6px 2px}
+            .q-block{padding:6px 8px}
+            .vars{grid-template-columns:repeat(2,1fr)}
+            .multi-line-grid{grid-template-columns:1fr}
+            .stats-grid{grid-template-columns:1fr 1fr}
+            .preview-total{font-size:28px}
+            .title{font-size:20px}
+            .header{padding:44px 12px 12px}
+            .page{padding:8px}
+            .heatmap-grid{grid-template-columns:1fr}
+            .strategy-grid{grid-template-columns:1fr}
+        }
+        @media(max-width:380px){
+            .vars{grid-template-columns:1fr 1fr}
+            .tab{font-size:8px;min-width:36px;padding:6px 2px}
+            .tab .icon{font-size:14px}
+            .q-grid{grid-template-columns:1fr 1fr;gap:4px}
+            .q-inp{font-size:11px;padding:4px 2px}
+            .q-block{padding:4px 6px}
+        }
+        ::-webkit-scrollbar{width:3px}
+        ::-webkit-scrollbar-track{background:transparent}
+        ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">🏀 <span>ИМПУЛЬС</span> · AI PRO v4.2</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap;">
+        <span class="title">Формула Импульс</span>
+        <span class="title-ai">🧠 AI</span>
+        <span class="title-api">🔌 API</span>
+        <span style="font-size:8px;color:var(--text-muted);margin-left:auto;" id="liveStatus">⚡ Live</span>
+    </div>
+    <div class="acc-bar">
+        <div class="acc-num" id="accNum">—</div>
+        <div>
+            <div class="acc-label">ТОЧНОСТЬ</div>
+            <div class="acc-sub" id="accSub">нет данных</div>
+        </div>
+        <div style="margin-left:auto;text-align:right;">
+            <div class="acc-label">БАНК</div>
+            <div class="acc-sub" id="bankDisplay">1000 юн.</div>
+        </div>
+    </div>
+</div>
+
+<div class="tabs">
+    <button class="tab active" data-tab="input" onclick="switchTab('input')"><span class="icon">📝</span> Ввод</button>
+    <button class="tab" data-tab="history" onclick="switchTab('history')"><span class="icon">📋</span> История</button>
+    <button class="tab" data-tab="stats" onclick="switchTab('stats')"><span class="icon">📊</span> Статистика</button>
+    <button class="tab" data-tab="report" onclick="switchTab('report')"><span class="icon">📰</span> Отчёт</button>
+    <button class="tab" data-tab="settings" onclick="switchTab('settings')"><span class="icon">⚙️</span> Настройки</button>
+</div>
+
+<!-- СТРАНИЦА ВВОД -->
+<div class="page active" id="page-input">
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <button class="tab active" data-match="0" onclick="switchMatch(0)" style="flex:1;">🏀 Матч 1</button>
+        <button class="tab" data-match="1" onclick="switchMatch(1)" style="flex:1;">🏀 Матч 2</button>
+        <button class="btn btn-api" onclick="loadMatchesFromAPI()" style="flex:0 1 auto;padding:8px 16px;width:auto;font-size:11px;">📡 Загрузить матчи</button>
+    </div>
+    
+    <!-- Матч 1 -->
+    <div class="match-container" data-match="0">
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:12px;">
+                <span>Команды</span>
+                <span style="background:rgba(124,110,255,0.1);color:var(--accent);padding:2px 10px;border-radius:10px;font-size:9px;">МАТЧ 1</span>
+            </div>
+            <div class="row2">
+                <div class="field"><div class="label">Команда А</div><input class="inp match-input" data-match="0" data-field="teamA" placeholder="Название" oninput="autoDetectLeague(0)"></div>
+                <div class="field"><div class="label">Команда Б</div><input class="inp match-input" data-match="0" data-field="teamB" placeholder="Название" oninput="autoDetectLeague(0)"></div>
+            </div>
+            <div class="field">
+                <div class="label">Лига <span id="detectedLeague0" style="font-size:9px;color:var(--accent);"></span></div>
+                <select class="inp inp-select match-input" data-match="0" data-field="league" onchange="onLeagueChange(0)">
+                    <option value="auto">🧠 Авто</option>
+                    <option value="China">🇨🇳 Китай</option>
+                    <option value="Australia">🇦🇺 Австралия</option>
+                    <option value="Morocco">🇲🇦 Марокко</option>
+                    <option value="Euroleague">🇪🇺 Евролига</option>
+                    <option value="NBA">🇺🇸 НБА</option>
+                    <option value="Spain">🇪🇸 Испания</option>
+                    <option value="Turkey">🇹🇷 Турция</option>
+                    <option value="Germany">🇩🇪 Германия</option>
+                    <option value="Greece">🇬🇷 Греция</option>
+                    <option value="Israel">🇮🇱 Израиль</option>
+                    <option value="Senegal">🇸🇳 Сенегал</option>
+                    <option value="Korea">🇰🇷 Корея</option>
+                    <option value="Japan">🇯🇵 Япония</option>
+                    <option value="Brazil">🇧🇷 Бразилия</option>
+                    <option value="Italy">🇮🇹 Италия</option>
+                    <option value="France">🇫🇷 Франция</option>
+                    <option value="Poland">🇵🇱 Польша</option>
+                    <option value="custom">✏️ Своя</option>
+                </select>
+            </div>
+            <div class="custom-league-fields" id="customLeague0" style="display:none;margin-top:8px;">
+                <div class="row2">
+                    <div class="field"><div class="label">Название</div><input class="inp match-input" data-match="0" data-field="customLeagueName" placeholder="Например: Венгрия"></div>
+                    <div class="field"><div class="label">Средний тотал</div><input class="inp match-input" data-match="0" data-field="customLeagueAvg" placeholder="90" inputmode="decimal"></div>
+                </div>
+            </div>
+            <div class="field">
+                <div class="label">Домашняя команда <span style="font-size:9px;color:var(--text-muted);">(+5% фактор)</span></div>
+                <select class="inp inp-select match-input" data-match="0" data-field="homeTeam">
+                    <option value="">Не выбрано</option>
+                    <option value="home">Команда А (хозяева)</option>
+                    <option value="away">Команда Б (хозяева)</option>
+                </select>
+            </div>
+        </div>
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:12px;">
+                <span>Четверти</span>
+                <span style="background:var(--bg);color:var(--text-muted);padding:2px 10px;border-radius:10px;font-size:9px;">Прогноз</span>
+            </div>
+            <div class="q-grid">
+                <div class="q-block"><div class="q-label">Q1</div><div class="q-inputs"><input class="q-inp match-input" data-match="0" data-field="q1a" placeholder="А" inputmode="numeric" oninput="debouncedCalcPreview(0)"><input class="q-inp match-input" data-match="0" data-field="q1b" placeholder="Б" inputmode="numeric" oninput="debouncedCalcPreview(0)"></div></div>
+                <div class="q-block"><div class="q-label">Q2</div><div class="q-inputs"><input class="q-inp match-input" data-match="0" data-field="q2a" placeholder="А" inputmode="numeric" oninput="debouncedCalcPreview(0)"><input class="q-inp match-input" data-match="0" data-field="q2b" placeholder="Б" inputmode="numeric" oninput="debouncedCalcPreview(0)"></div></div>
+                <div class="q-block"><div class="q-label">Q3</div><div class="q-inputs"><input class="q-inp match-input" data-match="0" data-field="q3a" placeholder="А" inputmode="numeric" oninput="debouncedCalcPreview(0)"><input class="q-inp match-input" data-match="0" data-field="q3b" placeholder="Б" inputmode="numeric" oninput="debouncedCalcPreview(0)"></div></div>
+                <div class="q-block"><div class="q-label">Q4</div><div class="q-inputs"><input class="q-inp match-input" data-match="0" data-field="q4a" placeholder="А" inputmode="numeric" oninput="debouncedCalcPreview(0)"><input class="q-inp match-input" data-match="0" data-field="q4b" placeholder="Б" inputmode="numeric" oninput="debouncedCalcPreview(0)"></div></div>
+            </div>
+            <div class="field"><div class="label">Линия тотала</div><input class="inp match-input" data-match="0" data-field="line" placeholder="169.5" inputmode="decimal" oninput="debouncedCalcPreview(0)"></div>
+            <div class="field"><div class="label">H2H средний тотал (опционально)</div><input class="inp match-input" data-match="0" data-field="h2hAvg" placeholder="90" inputmode="decimal" oninput="debouncedCalcPreview(0)"></div>
+        </div>
+        <div class="preview" id="preview0">
+            <div style="font-size:10px;letter-spacing:2px;color:var(--accent);margin-bottom:10px;">📊 ПРОГНОЗ</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <div><div style="font-size:10px;color:var(--text-secondary);">ИТОГ МАТЧА</div><div class="preview-total" id="p-total0">—</div></div>
+                <div class="preview-bet" id="p-bet0">—</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;margin-bottom:8px;">
+                <div style="font-size:8px;color:var(--text-muted);text-align:center;">1-я пол.<br><span id="p-half1-0" style="color:var(--text);font-weight:700;">—</span></div>
+                <div style="font-size:8px;color:var(--text-muted);text-align:center;">2-я пол.<br><span id="p-half2-0" style="color:var(--text);font-weight:700;">—</span></div>
+                <div style="font-size:8px;color:var(--text-muted);text-align:center;">Q3<br><span id="p-q3-0" style="color:var(--text);font-weight:700;">—</span></div>
+                <div style="font-size:8px;color:var(--text-muted);text-align:center;">Q4<br><span id="p-q4-0" style="color:var(--text);font-weight:700;">—</span></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <div style="font-size:9px;color:var(--text-muted);">Отклонение: <span id="p-deviation0" style="color:var(--accent);font-weight:700;">—</span></div>
+                <div style="font-size:9px;color:var(--text-muted);">Решение: <span id="p-decision0" style="font-weight:700;">—</span></div>
+                <div style="font-size:9px;color:var(--text-muted);">Арена: <span id="p-home0" style="font-weight:700;">—</span></div>
+                <div style="font-size:9px;color:var(--text-muted);">H2H: <span id="p-h2h0" style="font-weight:700;">—</span></div>
+                <div style="font-size:9px;color:var(--text-muted);">🧠 Нейросеть: <span id="p-nn0" style="color:var(--accent);font-weight:700;">—</span></div>
+            </div>
+            <div class="vars">
+                <div class="var-box"><div class="var-val" id="p-alpha0">—</div><div class="var-lbl">α темп</div></div>
+                <div class="var-box"><div class="var-val" id="p-delta0">—</div><div class="var-lbl">δ разгон</div></div>
+                <div class="var-box"><div class="var-val" id="p-press0">—</div><div class="var-lbl">P давл.</div></div>
+                <div class="var-box"><div class="var-val" id="p-formula0" style="font-size:9px;">—</div><div class="var-lbl">формула</div></div>
+            </div>
+            <div class="multi-line-grid" id="multiLineGrid0">
+                <div class="multi-item"><div class="multi-bet tm" id="ml1-0">—</div><div class="multi-conf"><span class="conf-dot" id="confDot1-0"></span><span id="mc1-0">—</span></div><div class="multi-bar-wrap"><div class="multi-bar" id="multiBar1-0" style="width:0%"></div></div></div>
+                <div class="multi-item main" id="multiMain0"><div class="multi-bet" id="ml2-0">—</div><div class="multi-conf"><span class="conf-dot" id="confDot2-0"></span><span id="mc2-0">—</span></div><div class="multi-bar-wrap"><div class="multi-bar" id="multiBar2-0" style="width:0%"></div></div></div>
+                <div class="multi-item"><div class="multi-bet tb" id="ml3-0">—</div><div class="multi-conf"><span class="conf-dot" id="confDot3-0"></span><span id="mc3-0">—</span></div><div class="multi-bar-wrap"><div class="multi-bar" id="multiBar3-0" style="width:0%"></div></div></div>
+            </div>
+        </div>
+        <div class="ai-card" id="aiAdvisor0">
+            <div class="header"><span class="icon">🧠</span><span class="title">ИИ-советник (нейросеть)</span><span class="status" id="aiStatus0">активен</span></div>
+            <div class="advice" id="aiAdvice0">Заполните данные для анализа...</div>
+            <div class="confidence-wrap"><div class="confidence-label"><span>Уверенность</span><span id="aiConfLabel0">0%</span></div><div class="confidence-bar"><div class="fill" id="aiConfidence0" style="width:0%"></div></div></div>
+            <div class="tags" id="aiTags0"></div>
+        </div>
+        <div class="field"><div class="label">Фактический итог</div><input class="inp match-input" data-match="0" data-field="actual" placeholder="после финала" inputmode="decimal"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn accent" id="saveBtn0" onclick="saveMatch(0)" disabled>💾 Сохранить</button>
+            <button class="btn" onclick="runAIAnalysis(0)">🧠 ИИ-анализ</button>
+        </div>
+        <button class="btn" onclick="scheduleReminder(0)" style="margin-top:8px;">⏰ Напомнить за 15 мин</button>
+    </div>
+    
+    <!-- Матч 2 -->
+    <div class="match-container" data-match="1" style="display:none;">
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:12px;">
+                <span>Команды</span>
+                <span style="background:rgba(124,110,255,0.1);color:var(--accent);padding:2px 10px;border-radius:10px;font-size:9px;">МАТЧ 2</span>
+            </div>
+            <div class="row2">
+                <div class="field"><div class="label">Команда А</div><input class="inp match-input" data-match="1" data-field="teamA" placeholder="Название" oninput="autoDetectLeague(1)"></div>
+                <div class="field"><div class="label">Команда Б</div><input class="inp match-input" data-match="1" data-field="teamB" placeholder="Название" oninput="autoDetectLeague(1)"></div>
+            </div>
+            <div class="field">
+                <div class="label">Лига <span id="detectedLeague1" style="font-size:9px;color:var(--accent);"></span></div>
+                <select class="inp inp-select match-input" data-match="1" data-field="league" onchange="onLeagueChange(1)">
+                    <option value="auto">🧠 Авто</option>
+                    <option value="China">🇨🇳 Китай</option>
+                    <option value="Australia">🇦🇺 Австралия</option>
+                    <option value="Morocco">🇲🇦 Марокко</option>
+                    <option value="Euroleague">🇪🇺 Евролига</option>
+                    <option value="NBA">🇺🇸 НБА</option>
+                    <option value="Spain">🇪🇸 Испания</option>
+                    <option value="Turkey">🇹🇷 Турция</option>
+                    <option value="Germany">🇩🇪 Германия</option>
+                    <option value="Greece">🇬🇷 Греция</option>
+                    <option value="Israel">🇮🇱 Израиль</option>
+                    <option value="Senegal">🇸🇳 Сенегал</option>
+                    <option value="Korea">🇰🇷 Корея</option>
+                    <option value="Japan">🇯🇵 Япония</option>
+                    <option value="Brazil">🇧🇷 Бразилия</option>
+                    <option value="Italy">🇮🇹 Италия</option>
+                    <option value="France">🇫🇷 Франция</option>
+                    <option value="Poland">🇵🇱 Польша</option>
+                    <option value="custom">✏️ Своя</option>
+                </select>
+            </div>
+            <div class="custom-league-fields" id="customLeague1" style="display:none;margin-top:8px;">
+                <div class="row2">
+                    <div class="field"><div class="label">Название</div><input class="inp match-input" data-match="1" data-field="customLeagueName" placeholder="Например: Венгрия"></div>
+                    <div class="field"><div class="label">Средний тотал</div><input class="inp match-input" data-match="1" data-field="customLeagueAvg" placeholder="90" inputmode="decimal"></div>
+                </div>
+            </div>
+            <div class="field">
+                <div class="label">Домашняя команда <span style="font-size:9px;color:var(--text-muted);">(+5% фактор)</span></div>
+                <select class="inp inp-select match-input" data-match="1" data-field="homeTeam">
+                    <option value="">Не выбрано</option>
+                    <option value="home">Команда А (хозяева)</option>
+                    <option value="away">Команда Б (хозяева)</option>
+                </select>
+            </div>
+        </div>
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:12px;">
+                <span>Четверти</span>
+                <span style="background:var(--bg);color:var(--text-muted);padding:2px 10px;border-radius:10px;font-size:9px;">Прогноз</span>
+            </div>
+            <div class="q-grid">
+                <div class="q-block"><div class="q-label">Q1</div><div class="q-inputs"><input class="q-inp match-input" data-match="1" data-field="q1a" placeholder="А" inputmode="numeric" oninput="debouncedCalcPreview(1)"><input class="q-inp match-input" data-match="1" data-field="q1b" placeholder="Б" inputmode="numeric" oninput="debouncedCalcPreview(1)"></div></div>
+                <div class="q-block"><div class="q-label">Q2</div><div class="q-inputs"><input class="q-inp match-input" data-match="1" data-field="q2a" placeholder="А" inputmode="numeric" oninput="debouncedCalcPreview(1)"><input class="q-inp match-input" data-match="1" data-field="q2b" placeholder="Б" inputmode="numeric" oninput="debouncedCalcPreview(1)"></div></div>
+                <div class="q-block"><div class="q-label">Q3</div><div class="q-inputs"><input class="q-inp match-input" data-match="1" data-field="q3a" placeholder="А" inputmode="numeric" oninput="debouncedCalcPreview(1)"><input class="q-inp match-input" data-match="1" data-field="q3b" placeholder="Б" inputmode="numeric" oninput="debouncedCalcPreview(1)"></div></div>
+                <div class="q-block"><div class="q-label">Q4</div><div class="q-inputs"><input class="q-inp match-input" data-match="1" data-field="q4a" placeholder="А" inputmode="numeric" oninput="debouncedCalcPreview(1)"><input class="q-inp match-input" data-match="1" data-field="q4b" placeholder="Б" inputmode="numeric" oninput="debouncedCalcPreview(1)"></div></div>
+            </div>
+            <div class="field"><div class="label">Линия тотала</div><input class="inp match-input" data-match="1" data-field="line" placeholder="169.5" inputmode="decimal" oninput="debouncedCalcPreview(1)"></div>
+            <div class="field"><div class="label">H2H средний тотал (опционально)</div><input class="inp match-input" data-match="1" data-field="h2hAvg" placeholder="90" inputmode="decimal" oninput="debouncedCalcPreview(1)"></div>
+        </div>
+        <div class="preview" id="preview1">
+            <div style="font-size:10px;letter-spacing:2px;color:var(--accent);margin-bottom:10px;">📊 ПРОГНОЗ</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <div><div style="font-size:10px;color:var(--text-secondary);">ИТОГ МАТЧА</div><div class="preview-total" id="p-total1">—</div></div>
+                <div class="preview-bet" id="p-bet1">—</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;margin-bottom:8px;">
+                <div style="font-size:8px;color:var(--text-muted);text-align:center;">1-я пол.<br><span id="p-half1-1" style="color:var(--text);font-weight:700;">—</span></div>
+                <div style="font-size:8px;color:var(--text-muted);text-align:center;">2-я пол.<br><span id="p-half2-1" style="color:var(--text);font-weight:700;">—</span></div>
+                <div style="font-size:8px;color:var(--text-muted);text-align:center;">Q3<br><span id="p-q3-1" style="color:var(--text);font-weight:700;">—</span></div>
+                <div style="font-size:8px;color:var(--text-muted);text-align:center;">Q4<br><span id="p-q4-1" style="color:var(--text);font-weight:700;">—</span></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <div style="font-size:9px;color:var(--text-muted);">Отклонение: <span id="p-deviation1" style="color:var(--accent);font-weight:700;">—</span></div>
+                <div style="font-size:9px;color:var(--text-muted);">Решение: <span id="p-decision1" style="font-weight:700;">—</span></div>
+                <div style="font-size:9px;color:var(--text-muted);">Арена: <span id="p-home1" style="font-weight:700;">—</span></div>
+                <div style="font-size:9px;color:var(--text-muted);">H2H: <span id="p-h2h1" style="font-weight:700;">—</span></div>
+                <div style="font-size:9px;color:var(--text-muted);">🧠 Нейросеть: <span id="p-nn1" style="color:var(--accent);font-weight:700;">—</span></div>
+            </div>
+            <div class="vars">
+                <div class="var-box"><div class="var-val" id="p-alpha1">—</div><div class="var-lbl">α темп</div></div>
+                <div class="var-box"><div class="var-val" id="p-delta1">—</div><div class="var-lbl">δ разгон</div></div>
+                <div class="var-box"><div class="var-val" id="p-press1">—</div><div class="var-lbl">P давл.</div></div>
+                <div class="var-box"><div class="var-val" id="p-formula1" style="font-size:9px;">—</div><div class="var-lbl">формула</div></div>
+            </div>
+            <div class="multi-line-grid" id="multiLineGrid1">
+                <div class="multi-item"><div class="multi-bet tm" id="ml1-1">—</div><div class="multi-conf"><span class="conf-dot" id="confDot1-1"></span><span id="mc1-1">—</span></div><div class="multi-bar-wrap"><div class="multi-bar" id="multiBar1-1" style="width:0%"></div></div></div>
+                <div class="multi-item main" id="multiMain1"><div class="multi-bet" id="ml2-1">—</div><div class="multi-conf"><span class="conf-dot" id="confDot2-1"></span><span id="mc2-1">—</span></div><div class="multi-bar-wrap"><div class="multi-bar" id="multiBar2-1" style="width:0%"></div></div></div>
+                <div class="multi-item"><div class="multi-bet tb" id="ml3-1">—</div><div class="multi-conf"><span class="conf-dot" id="confDot3-1"></span><span id="mc3-1">—</span></div><div class="multi-bar-wrap"><div class="multi-bar" id="multiBar3-1" style="width:0%"></div></div></div>
+            </div>
+        </div>
+        <div class="ai-card" id="aiAdvisor1">
+            <div class="header"><span class="icon">🧠</span><span class="title">ИИ-советник (нейросеть)</span><span class="status" id="aiStatus1">активен</span></div>
+            <div class="advice" id="aiAdvice1">Заполните данные для анализа...</div>
+            <div class="confidence-wrap"><div class="confidence-label"><span>Уверенность</span><span id="aiConfLabel1">0%</span></div><div class="confidence-bar"><div class="fill" id="aiConfidence1" style="width:0%"></div></div></div>
+            <div class="tags" id="aiTags1"></div>
+        </div>
+        <div class="field"><div class="label">Фактический итог</div><input class="inp match-input" data-match="1" data-field="actual" placeholder="после финала" inputmode="decimal"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn accent" id="saveBtn1" onclick="saveMatch(1)" disabled>💾 Сохранить</button>
+            <button class="btn" onclick="runAIAnalysis(1)">🧠 ИИ-анализ</button>
+        </div>
+        <button class="btn" onclick="scheduleReminder(1)" style="margin-top:8px;">⏰ Напомнить за 15 мин</button>
+    </div>
+</div>
+
+<!-- СТРАНИЦА ИСТОРИЯ -->
+<div class="page" id="page-history">
+    <input class="inp" id="searchInp" placeholder="🔍 Поиск команд..." style="margin-bottom:12px;" oninput="renderHistory()">
+    <div class="filter-group">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">Все</button>
+        <button class="filter-btn" data-filter="tm" onclick="setFilter('tm')">ТМ</button>
+        <button class="filter-btn" data-filter="tb" onclick="setFilter('tb')">ТБ</button>
+        <button class="filter-btn" data-filter="win" onclick="setFilter('win')">✅ Верно</button>
+        <button class="filter-btn" data-filter="loss" onclick="setFilter('loss')">❌ Неверно</button>
+        <button class="filter-btn" data-filter="skip" onclick="setFilter('skip')">⏸️ Пропуск</button>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" id="s-total">0</div><div class="stat-lbl">всего</div></div>
+        <div class="stat-box"><div class="stat-val" id="s-wins">0</div><div class="stat-lbl">верно</div></div>
+        <div class="stat-box"><div class="stat-val" id="s-acc" style="color:var(--text-muted);">—</div><div class="stat-lbl">точность</div></div>
+        <div class="stat-box"><div class="stat-val" id="s-roi">—</div><div class="stat-lbl">ROI (кэф 1.85)</div></div>
+    </div>
+    <div id="matchList"></div>
+</div>
+
+<!-- СТРАНИЦА СТАТИСТИКА -->
+<div class="page" id="page-stats">
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">🧠 АВТО-ПОДБОР ФОРМУЛЫ</div>
+        <div id="bestFormulaBlock">
+            <div style="font-size:13px;color:var(--text-secondary);">Нет данных для анализа</div>
+            <button class="btn" onclick="applyBestFormula()" style="margin-top:8px;display:none;" id="applyBestBtn">🔄 Применить лучшую</button>
+        </div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">📈 БАНКРОЛЛ</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div><div style="font-size:9px;color:var(--text-muted);">Текущий</div><div style="font-family:'Courier New',Courier,monospace;font-size:18px;font-weight:700;color:var(--green);" id="bankCurrent">1000</div></div>
+            <div><div style="font-size:9px;color:var(--text-muted);">Изменение</div><div style="font-family:'Courier New',Courier,monospace;font-size:18px;font-weight:700;" id="bankChange">+0</div></div>
+            <div><div style="font-size:9px;color:var(--text-muted);">Всего ставок</div><div style="font-family:'Courier New',Courier,monospace;font-size:18px;font-weight:700;" id="bankBets">0</div></div>
+        </div>
+        <div class="chart-bars" id="bankChart" style="height:50px;margin-top:8px;"></div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">🔥 HEATMAP ЛИГ</div>
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">🧪 СРАВНЕНИЕ СТРАТЕГИЙ (A/B)</div>
+        <div class="strategy-grid" id="strategyGrid"></div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">Серия</div>
+        <div style="display:flex;justify-content:space-between;">
+            <div><div style="font-size:10px;color:var(--text-muted);">Текущая</div><div style="font-family:'Courier New',Courier,monospace;font-size:20px;font-weight:700;" id="streakVal">—</div></div>
+            <div style="text-align:right;"><div style="font-size:10px;color:var(--text-muted);">Лучшая ✓</div><div style="font-family:'Courier New',Courier,monospace;font-size:20px;font-weight:700;color:var(--green);" id="bestStreak">—</div></div>
+        </div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">🧪 Сравнение формул</div>
+        <div id="formulaComparison" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">📊 По лигам</div>
+        <div id="leagueStatsGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">Точность по типу</div>
+        <div id="typeAccuracy"></div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">График точности</div>
+        <div class="chart-bars" id="chartBars"></div>
+    </div>
+</div>
+
+<!-- СТРАНИЦА ОТЧЁТ -->
+<div class="page" id="page-report">
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">📰 ЕЖЕДНЕВНЫЙ ОТЧЁТ</div>
+        <div id="dailyReportContent">
+            <div style="color:var(--text-muted);font-size:13px;text-align:center;padding:20px 0;">
+                Добавьте матчи, и здесь появится отчёт с рекомендациями
+            </div>
+        </div>
+    </div>
+    <button class="btn" onclick="generateDailyReport()">🔄 Сгенерировать отчёт</button>
+    <button class="btn" onclick="exportCSV()" style="margin-top:8px;">📊 Экспорт CSV</button>
+</div>
+
+<!-- СТРАНИЦА НАСТРОЙКИ -->
+<div class="page" id="page-settings">
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">🎨 Тема</div>
+        <div class="theme-grid">
+            <div class="theme-btn t-dark" id="btn-dark" onclick="setTheme('dark')"><div class="theme-dot"></div>Тёмная</div>
+            <div class="theme-btn t-white" id="btn-white" onclick="setTheme('white')"><div class="theme-dot"></div>Светлая</div>
+        </div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">⚙️ Параметры</div>
+        <div class="field"><div class="label">Порог уверенности (%)</div><input class="inp" id="thresholdInput" type="number" value="20" step="1" onchange="updateThreshold()"></div>
+        <div class="field"><div class="label">Средний тотал лиги (μ)</div><input class="inp" id="leagueAvg" type="number" value="95" step="0.5" onchange="updateLeagueAvg()"></div>
+        <div class="field"><div class="label">Коэффициент (кэф)</div><input class="inp" id="oddInput" type="number" value="1.85" step="0.01" onchange="updateOdd()"></div>
+        <div class="field"><div class="label">🔑 API ключ (TheSportsDB)</div><input class="inp" id="apiKeyInput" type="text" placeholder="Введите API ключ" onchange="saveApiKey()"></div>
+        <div class="field"><div class="label">🔄 Авто-обновление (сек)</div><input class="inp" id="autoUpdateInterval" type="number" value="60" step="10" onchange="saveAutoUpdateInterval()"></div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">🔔 Уведомления</div>
+        <div class="toggle-wrap"><span class="toggle-label">🔔 Уведомления</span><div class="toggle active" onclick="toggleSetting('notifications')"><div class="thumb"></div></div></div>
+        <div class="toggle-wrap"><span class="toggle-label">⏰ Напоминание о матчах</span><div class="toggle active" onclick="toggleSetting('matchReminder')"><div class="thumb"></div></div></div>
+        <div class="toggle-wrap"><span class="toggle-label">🚀 Сильный сигнал</span><div class="toggle active" onclick="toggleSetting('strongSignal')"><div class="thumb"></div></div></div>
+        <div class="toggle-wrap"><span class="toggle-label">🔊 Звук</span><div class="toggle active" onclick="toggleSetting('sound')"><div class="thumb"></div></div></div>
+        <div class="toggle-wrap"><span class="toggle-label">📳 Вибрация</span><div class="toggle active" onclick="toggleSetting('vibration')"><div class="thumb"></div></div></div>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">🗣️ Голосовой ассистент</div>
+        <div class="toggle-wrap"><span class="toggle-label">🎤 Включить голос</span><div class="toggle active" onclick="toggleSetting('voice')"><div class="thumb"></div></div></div>
+        <div class="field"><div class="label">Скорость речи</div><input class="inp" id="voiceRate" type="range" min="0.5" max="2" step="0.1" value="1" onchange="updateVoiceConfig()"></div>
+        <div class="field"><div class="label">Высота тона</div><input class="inp" id="voicePitch" type="range" min="0.5" max="2" step="0.1" value="1" onchange="updateVoiceConfig()"></div>
+        <button class="btn" onclick="testVoice()">🔊 Тест голоса</button>
+    </div>
+    <div class="card">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-secondary);margin-bottom:10px;">💾 Данные</div>
+        <button class="btn" onclick="exportFullJSON()">📥 Скачать бэкап</button>
+        <button class="btn" onclick="document.getElementById('importFile').click()" style="margin-top:8px;">📤 Восстановить</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importFullJSON(event)">
+        <button class="btn" onclick="clearAllData()" style="margin-top:8px;background:rgba(248,113,113,0.1);color:var(--red);">🗑️ Очистить все данные</button>
+    </div>
+</div>
+
+<!-- Плавающая кнопка голоса -->
+<div class="voice-indicator" id="voiceIndicator" onclick="toggleVoice()">
+    🎤
+</div>
+
+<!-- Навигация -->
+<div class="dots" id="pageDots"></div>
+
+<script>
+// ============================================================
+// ПОЛИФИЛЛЫ
+// ============================================================
+(function() {
+    try { var t='__test__'; localStorage.setItem(t,'test'); localStorage.removeItem(t); } catch(e) {
+        var m={}; window.localStorage={getItem:function(k){return m[k]||null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){for(var k in m)delete m[k]}};
+    }
+})();
+
+// ============================================================
+// БАЗА ДАННЫХ ЛИГ
+// ============================================================
+var LEAGUES = {
+    China:   { name: 'Китай', emoji: '🇨🇳', avg: 90, coef: 1.40, keywords: ['shanghai','beijing','guangzhou','shenzhen','nanjing','shandong','kunming','пекин','шанхай','guangdong','fujian','zhejiang','xinjiang','liaoning'] },
+    Australia: { name: 'Австралия', emoji: '🇦🇺', avg: 88, coef: 1.50, keywords: ['mount gambier','kilsyth','tasmania','sandringham','melbourne','sydney','brisbane','perth','adelaide','cairns','illawarra','new zealand'] },
+    Morocco: { name: 'Марокко', emoji: '🇲🇦', avg: 88, coef: 1.25, keywords: ['wydad','casablanca','tangier','tanger','ir tanger','as salé','fus rabat','mouloudia','maghreb','kenitra','rabat'] },
+    Euroleague: { name: 'Евролига', emoji: '🇪🇺', avg: 95, coef: 1.20, keywords: ['real madrid','barcelona','panathinaikos','fenerbahçe','fenerbahce','anadolu efes','cska','maccabi tel aviv','olympiacos','virtus','bologna','bayern','berlin'] },
+    NBA: { name: 'НБА', emoji: '🇺🇸', avg: 110, coef: 1.00, keywords: ['lakers','celtics','warriors','nets','76ers','bulls','heat','bucks','suns','nuggets','clippers','knicks','cavaliers'] },
+    Spain: { name: 'Испания', emoji: '🇪🇸', avg: 92, coef: 1.20, keywords: ['valencia','baskonia','unicaja','joventut','breogán','breogan','manresa','tenerife','gran canaria','murcia'] },
+    Turkey: { name: 'Турция', emoji: '🇹🇷', avg: 94, coef: 1.20, keywords: ['galatasaray','besiktas','beşiktaş','darüşşafaka','darussafaka','pınar','pinars','karsiyaka','bursa','türk','turk','istanbul'] },
+    Germany: { name: 'Германия', emoji: '🇩🇪', avg: 92, coef: 1.15, keywords: ['bayern','berlin','bonn','ulm','ludwigsburg','frankfurt','hamburg','bamberg','göttingen','braunschweig','würzburg','wurzburg'] },
+    Greece: { name: 'Греция', emoji: '🇬🇷', avg: 90, coef: 1.20, keywords: ['olympiacos','panathinaikos','aek','paok','aris','peristeri','promitheas','larissa','thessaloniki','athens'] },
+    Israel: { name: 'Израиль', emoji: '🇮🇱', avg: 92, coef: 1.20, keywords: ['maccabi','hapoel','jerusalem','netanya','holon','gilboa','nes ziona','rishon','ashdod','eilat'] },
+    Senegal: { name: 'Сенегал', emoji: '🇸🇳', avg: 85, coef: 1.15, keywords: ['dakar','abaz','asc ville','gba','douanes','sibac','saint louis','thiès','thies','senegal'] },
+    Korea: { name: 'Корея', emoji: '🇰🇷', avg: 88, coef: 1.30, keywords: ['sk knights','lg sakers','kcc egis','mobis','samsung','wonju','goyang','seoul','busans','daegu','koea'] },
+    Japan: { name: 'Япония', emoji: '🇯🇵', avg: 86, coef: 1.25, keywords: ['alvark','brave','warriors','sunrockers','akita','nagoya','ryukyu','golden kings','levanga','hokkaido','shimane'] },
+    Brazil: { name: 'Бразилия', emoji: '🇧🇷', avg: 90, coef: 1.15, keywords: ['flamengo','pinheiros','rio claro','santo andré','andré','franca','corinthians','basquete','paulista','nbb'] },
+    Italy: { name: 'Италия', emoji: '🇮🇹', avg: 92, coef: 1.20, keywords: ['milano','venezia','virtus','bologna','sassari','trento','napoli','brindisi','trieste','pesaro','regiana'] },
+    France: { name: 'Франция', emoji: '🇫🇷', avg: 90, coef: 1.15, keywords: ['paris','monaco','lyon','le mans','strasbourg','boulogne','levallois','asvel','villeurbanne','cholet','nancy','pau'] },
+    Poland: { name: 'Польша', emoji: '🇵🇱', avg: 88, coef: 1.15, keywords: ['legia','zielona','wrocław','wroclaw','slask','stal','torun','polski','gdańsk','gdansk','gliwice'] }
+};
+
+function getLeagueByKeywords(teamA, teamB) {
+    var text = (teamA + ' ' + teamB).toLowerCase();
+    for (var key in LEAGUES) {
+        var kw = LEAGUES[key].keywords || [];
+        for (var i = 0; i < kw.length; i++) {
+            if (text.indexOf(kw[i]) !== -1) return key;
+        }
+    }
+    return null;
+}
+
+function getLeagueAvg(league, customAvg) {
+    if (league === 'custom') return parseFloat(customAvg) || 90;
+    if (league === 'auto' || !league) return 95;
+    return LEAGUES[league] ? LEAGUES[league].avg : 90;
+}
+
+function getLeagueCoef(league) {
+    if (league === 'custom') return 1.00;
+    if (league === 'auto' || !league) return 1.00;
+    return LEAGUES[league] ? LEAGUES[league].coef : 1.00;
+}
+
+function getLeagueEmoji(league) {
+    if (league === 'custom') return '✏️';
+    if (league === 'auto' || !league) return '🧠';
+    return LEAGUES[league] ? LEAGUES[league].emoji : '🧠';
+}
+
+// ============================================================
+// 🆕 НЕЙРОСЕТЕВАЯ МОДЕЛЬ
+// ============================================================
+class NeuralNetwork {
+    constructor() {
+        this.weights = this.loadWeights();
+        this.learningRate = 0.01;
+    }
+
+    loadWeights() {
+        try {
+            var saved = localStorage.getItem('impulse_nn_weights_v1');
+            if (saved) {
+                var parsed = JSON.parse(saved);
+                return parsed;
+            }
+        } catch(e) {}
+        return this.initializeWeights();
+    }
+
+    initializeWeights() {
+        return {
+            layer1: this.randomMatrix(8, 16),
+            layer2: this.randomMatrix(16, 8),
+            layer3: this.randomMatrix(8, 1),
+            bias1: this.randomArray(16),
+            bias2: this.randomArray(8),
+            bias3: this.randomArray(1)
+        };
+    }
+
+    randomMatrix(rows, cols) {
+        var matrix = [];
+        for (var i = 0; i < rows; i++) {
+            matrix[i] = [];
+            for (var j = 0; j < cols; j++) {
+                matrix[i][j] = (Math.random() - 0.5) * 0.5;
+            }
+        }
+        return matrix;
+    }
+
+    randomArray(size) {
+        var arr = [];
+        for (var i = 0; i < size; i++) {
+            arr[i] = (Math.random() - 0.5) * 0.5;
+        }
+        return arr;
+    }
+
+    sigmoid(x) {
+        return 1 / (1 + Math.exp(-x));
+    }
+
+    sigmoidDerivative(x) {
+        return x * (1 - x);
+    }
+
+    dot(a, b) {
+        var result = [];
+        if (Array.isArray(a[0])) {
+            var rows = a.length;
+            var cols = b[0].length;
+            var inner = b.length;
+            for (var i = 0; i < rows; i++) {
+                result[i] = [];
+                for (var j = 0; j < cols; j++) {
+                    var sum = 0;
+                    for (var k = 0; k < inner; k++) {
+                        sum += a[i][k] * b[k][j];
+                    }
+                    result[i][j] = sum;
+                }
+            }
+            return result;
+        } else {
+            var cols2 = b[0].length;
+            for (var j2 = 0; j2 < cols2; j2++) {
+                var sum2 = 0;
+                for (var k2 = 0; k2 < a.length; k2++) {
+                    sum2 += a[k2] * b[k2][j2];
+                }
+                result[j2] = sum2;
+            }
+            return result;
+        }
+    }
+
+    forward(inputs) {
+        var hidden1 = [];
+        for (var i = 0; i < this.weights.layer1[0].length; i++) {
+            var sum = 0;
+            for (var j = 0; j < inputs.length; j++) {
+                sum += inputs[j] * this.weights.layer1[j][i];
+            }
+            hidden1[i] = this.sigmoid(sum + this.weights.bias1[i]);
+        }
+
+        var hidden2 = [];
+        for (var i2 = 0; i2 < this.weights.layer2[0].length; i2++) {
+            var sum2 = 0;
+            for (var j2 = 0; j2 < hidden1.length; j2++) {
+                sum2 += hidden1[j2] * this.weights.layer2[j2][i2];
+            }
+            hidden2[i2] = this.sigmoid(sum2 + this.weights.bias2[i2]);
+        }
+
+        var output = 0;
+        for (var i3 = 0; i3 < hidden2.length; i3++) {
+            output += hidden2[i3] * this.weights.layer3[i3][0];
+        }
+        output = this.sigmoid(output + this.weights.bias3[0]);
+
+        return {
+            hidden1: hidden1,
+            hidden2: hidden2,
+            output: output
+        };
+    }
+
+    train(inputs, target) {
+        var forward = this.forward(inputs);
+        var output = forward.output;
+        var error = target - output;
+        var delta3 = error * this.sigmoidDerivative(output);
+        var delta2 = [];
+        for (var i = 0; i < forward.hidden2.length; i++) {
+            var sum = delta3 * this.weights.layer3[i][0];
+            delta2[i] = sum * this.sigmoidDerivative(forward.hidden2[i]);
+        }
+        var delta1 = [];
+        for (var i2 = 0; i2 < forward.hidden1.length; i2++) {
+            var sum2 = 0;
+            for (var j2 = 0; j2 < delta2.length; j2++) {
+                sum2 += delta2[j2] * this.weights.layer2[i2][j2];
+            }
+            delta1[i2] = sum2 * this.sigmoidDerivative(forward.hidden1[i2]);
+        }
+
+        var lr = this.learningRate;
+        for (var i3 = 0; i3 < forward.hidden2.length; i3++) {
+            this.weights.layer3[i3][0] += lr * delta3 * forward.hidden2[i3];
+        }
+        this.weights.bias3[0] += lr * delta3;
+
+        for (var i4 = 0; i4 < forward.hidden1.length; i4++) {
+            for (var j4 = 0; j4 < forward.hidden2.length; j4++) {
+                this.weights.layer2[i4][j4] += lr * delta2[j4] * forward.hidden1[i4];
+            }
+        }
+        for (var i5 = 0; i5 < forward.hidden2.length; i5++) {
+            this.weights.bias2[i5] += lr * delta2[i5];
+        }
+
+        for (var i6 = 0; i6 < inputs.length; i6++) {
+            for (var j6 = 0; j6 < forward.hidden1.length; j6++) {
+                this.weights.layer1[i6][j6] += lr * delta1[j6] * inputs[i6];
+            }
+        }
+        for (var i7 = 0; i7 < forward.hidden1.length; i7++) {
+            this.weights.bias1[i7] += lr * delta1[i7];
+        }
+
+        this.saveWeights();
+        return error;
+    }
+
+    saveWeights() {
+        try {
+            localStorage.setItem('impulse_nn_weights_v1', JSON.stringify(this.weights));
+        } catch(e) {}
+    }
+
+    predict(inputs) {
+        var normalized = inputs.map(function(x) { 
+            return Math.max(0, Math.min(1, (x - 30) / 150)); 
+        });
+        var result = this.forward(normalized);
+        var prediction = result.output * 150 + 30;
+        return Math.round(prediction * 10) / 10;
+    }
+}
+
+var neuralNetwork = new NeuralNetwork();
+
+// ============================================================
+// 🆕 API ИНТЕГРАЦИЯ (TheSportsDB)
+// ============================================================
+var apiConfig = {
+    key: '',
+    baseUrl: 'https://www.thesportsdb.com/api/v1/json'
+};
+
+function loadApiConfig() {
+    try {
+        var saved = localStorage.getItem('impulse_api_config');
+        if (saved) {
+            var parsed = JSON.parse(saved);
+            if (parsed.key) apiConfig.key = parsed.key;
+        }
+    } catch(e) {}
+    var apiInput = document.getElementById('apiKeyInput');
+    if (apiInput) apiInput.value = apiConfig.key;
+}
+
+function saveApiKey() {
+    var input = document.getElementById('apiKeyInput');
+    if (input) {
+        apiConfig.key = input.value;
+        try {
+            localStorage.setItem('impulse_api_config', JSON.stringify({ key: apiConfig.key }));
+        } catch(e) {}
+    }
+}
+
+async function loadMatchesFromAPI() {
+    if (!apiConfig.key) {
+        alert('⚠️ Введите API ключ в настройках!\n\nПолучить бесплатный ключ: thesportsdb.com');
+        switchTab('settings');
+        return;
+    }
+
+    var statusEl = document.getElementById('liveStatus');
+    statusEl.textContent = '🔄 Загрузка...';
+    statusEl.style.color = 'var(--yellow)';
+
+    try {
+        var matches = await fetchMatchesFromAPI();
+        if (matches && matches.length > 0) {
+            fillMatchesFromAPI(matches);
+            statusEl.textContent = '✅ Загружено ' + matches.length + ' матчей';
+            statusEl.style.color = 'var(--green)';
+            sendNotification('📡 API загрузка', 'Загружено ' + matches.length + ' матчей', false);
+        } else {
+            statusEl.textContent = '⚠️ Нет матчей';
+            statusEl.style.color = 'var(--yellow)';
+        }
+    } catch(e) {
+        console.error('API Error:', e);
+        statusEl.textContent = '❌ Ошибка API';
+        statusEl.style.color = 'var(--red)';
+        alert('❌ Ошибка загрузки: ' + e.message);
+    }
+}
+
+async function fetchMatchesFromAPI() {
+    var leagues = [
+        { id: '4387', name: 'NBA' },
+        { id: '4328', name: 'Euroleague' },
+        { id: '4359', name: 'Spain' },
+        { id: '4361', name: 'Turkey' }
+    ];
+
+    var allMatches = [];
+    var today = new Date();
+    var dateStr = today.getFullYear() + '-' + 
+                  String(today.getMonth() + 1).padStart(2, '0') + '-' + 
+                  String(today.getDate()).padStart(2, '0');
+
+    for (var league of leagues) {
+        try {
+            var url = `${apiConfig.baseUrl}/${apiConfig.key}/eventspastleague.php?id=${league.id}`;
+            var response = await fetch(url);
+            var data = await response.json();
+            
+            if (data.events) {
+                for (var event of data.events) {
+                    if (event.dateEvent === dateStr) {
+                        allMatches.push({
+                            teamA: event.strHomeTeam || 'Команда А',
+                            teamB: event.strAwayTeam || 'Команда Б',
+                            league: league.name,
+                            date: event.dateEvent,
+                            time: event.strTime || '',
+                            venue: event.strVenue || ''
+                        });
+                    }
+                }
+            }
+        } catch(e) {
+            console.warn('Ошибка загрузки лиги ' + league.name + ':', e);
+        }
+    }
+
+    if (allMatches.length === 0) {
+        return getDemoMatches();
+    }
+
+    return allMatches;
+}
+
+function getDemoMatches() {
+    return [
+        { teamA: 'Lakers', teamB: 'Celtics', league: 'NBA', date: new Date().toISOString().split('T')[0], time: '04:00' },
+        { teamA: 'Real Madrid', teamB: 'Barcelona', league: 'Euroleague', date: new Date().toISOString().split('T')[0], time: '22:00' },
+        { teamA: 'Valencia', teamB: 'Baskonia', league: 'Spain', date: new Date().toISOString().split('T')[0], time: '21:00' }
+    ];
+}
+
+function fillMatchesFromAPI(matches) {
+    if (matches.length > 0) {
+        var m1 = matches[0];
+        var teamA1 = document.querySelector('.match-input[data-match="0"][data-field="teamA"]');
+        var teamB1 = document.querySelector('.match-input[data-match="0"][data-field="teamB"]');
+        if (teamA1) teamA1.value = m1.teamA || '';
+        if (teamB1) teamB1.value = m1.teamB || '';
+        if (m1.league) {
+            var leagueSelect = document.querySelector('.match-input[data-match="0"][data-field="league"]');
+            var leagueKey = Object.keys(LEAGUES).find(function(k) { 
+                return LEAGUES[k].name === m1.league; 
+            });
+            if (leagueKey && leagueSelect) leagueSelect.value = leagueKey;
+        }
+        autoDetectLeague(0);
+        calcPreview(0);
+    }
+
+    if (matches.length > 1) {
+        var m2 = matches[1];
+        var teamA2 = document.querySelector('.match-input[data-match="1"][data-field="teamA"]');
+        var teamB2 = document.querySelector('.match-input[data-match="1"][data-field="teamB"]');
+        if (teamA2) teamA2.value = m2.teamA || '';
+        if (teamB2) teamB2.value = m2.teamB || '';
+        if (m2.league) {
+            var leagueSelect2 = document.querySelector('.match-input[data-match="1"][data-field="league"]');
+            var leagueKey2 = Object.keys(LEAGUES).find(function(k) { 
+                return LEAGUES[k].name === m2.league; 
+            });
+            if (leagueKey2 && leagueSelect2) leagueSelect2.value = leagueKey2;
+        }
+        autoDetectLeague(1);
+        calcPreview(1);
+    }
+
+    saveInputData();
+}
+
+// ============================================================
+// 🆕 АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ
+// ============================================================
+var autoUpdateTimer = null;
+var autoUpdateInterval = 60;
+
+function loadAutoUpdateSettings() {
+    try {
+        var saved = localStorage.getItem('impulse_auto_update');
+        if (saved) {
+            var parsed = JSON.parse(saved);
+            if (parsed.interval) autoUpdateInterval = parsed.interval;
+        }
+    } catch(e) {}
+    var intervalInput = document.getElementById('autoUpdateInterval');
+    if (intervalInput) intervalInput.value = autoUpdateInterval;
+}
+
+function saveAutoUpdateInterval() {
+    var input = document.getElementById('autoUpdateInterval');
+    if (input) {
+        autoUpdateInterval = parseInt(input.value) || 60;
+        try {
+            localStorage.setItem('impulse_auto_update', JSON.stringify({ interval: autoUpdateInterval }));
+        } catch(e) {}
+        restartAutoUpdate();
+    }
+}
+
+function startAutoUpdate() {
+    if (autoUpdateTimer) clearInterval(autoUpdateTimer);
+    if (autoUpdateInterval < 10) autoUpdateInterval = 10;
+    autoUpdateTimer = setInterval(function() {
+        if (apiConfig.key) {
+            loadMatchesFromAPI();
+        }
+    }, autoUpdateInterval * 1000);
+}
+
+function restartAutoUpdate() {
+    if (autoUpdateTimer) clearInterval(autoUpdateTimer);
+    startAutoUpdate();
+}
+
+// ============================================================
+// УПРАВЛЕНИЕ НАСТРОЙКАМИ
+// ============================================================
+var settings = {
+    notifications: true,
+    matchReminder: true,
+    strongSignal: true,
+    sound: true,
+    vibration: true,
+    voice: true
+};
+
+function loadSettings() {
+    try {
+        var saved = localStorage.getItem('impulse_settings');
+        if (saved) {
+            var parsed = JSON.parse(saved);
+            for (var key in parsed) {
+                if (settings.hasOwnProperty(key)) settings[key] = parsed[key];
+            }
+        }
+    } catch(e) {}
+    updateToggles();
+}
+
+function saveSettings() {
+    try {
+        localStorage.setItem('impulse_settings', JSON.stringify(settings));
+    } catch(e) {}
+}
+
+function toggleSetting(name) {
+    if (settings.hasOwnProperty(name)) {
+        settings[name] = !settings[name];
+        saveSettings();
+        updateToggles();
+        if (name === 'voice' && !settings.voice) {
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
+            document.getElementById('voiceIndicator').classList.remove('speaking');
+        }
+    }
+}
+
+function updateToggles() {
+    var toggles = document.querySelectorAll('.toggle-wrap .toggle');
+    var names = ['notifications', 'matchReminder', 'strongSignal', 'sound', 'vibration', 'voice'];
+    toggles.forEach(function(t, i) {
+        var key = names[i] || 'notifications';
+        if (settings.hasOwnProperty(key)) {
+            t.classList.toggle('active', settings[key]);
+        }
+    });
+}
+
+// ============================================================
+// ГОЛОСОВОЙ АССИСТЕНТ
+// ============================================================
+var voiceConfig = { rate: 1, pitch: 1, volume: 1 };
+var isSpeaking = false;
+var audioCtx = null;
+
+function loadVoiceConfig() {
+    try {
+        var saved = localStorage.getItem('impulse_voice_config');
+        if (saved) {
+            var parsed = JSON.parse(saved);
+            for (var key in parsed) {
+                if (voiceConfig.hasOwnProperty(key)) voiceConfig[key] = parsed[key];
+            }
+        }
+    } catch(e) {}
+    document.getElementById('voiceRate').value = voiceConfig.rate;
+    document.getElementById('voicePitch').value = voiceConfig.pitch;
+}
+
+function saveVoiceConfig() {
+    try {
+        localStorage.setItem('impulse_voice_config', JSON.stringify(voiceConfig));
+    } catch(e) {}
+}
+
+function updateVoiceConfig() {
+    voiceConfig.rate = parseFloat(document.getElementById('voiceRate').value);
+    voiceConfig.pitch = parseFloat(document.getElementById('voicePitch').value);
+    saveVoiceConfig();
+}
+
+function speak(text, priority) {
+    if (!settings.voice) return;
+    if (!window.speechSynthesis) return;
+    if (priority !== 'urgent') {
+        window.speechSynthesis.cancel();
+    }
+    var utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = voiceConfig.rate;
+    utterance.pitch = voiceConfig.pitch;
+    utterance.volume = voiceConfig.volume;
+    var voices = window.speechSynthesis.getVoices();
+    var ruVoice = voices.find(function(v) { return v.lang.startsWith('ru'); });
+    if (ruVoice) utterance.voice = ruVoice;
+    utterance.onstart = function() {
+        isSpeaking = true;
+        document.getElementById('voiceIndicator').classList.add('speaking');
+    };
+    utterance.onend = function() {
+        isSpeaking = false;
+        document.getElementById('voiceIndicator').classList.remove('speaking');
+    };
+    window.speechSynthesis.speak(utterance);
+}
+
+function testVoice() {
+    speak('Привет! Я ваш голосовой ассистент Импульс. Нейросеть готова к работе!');
+}
+
+function toggleVoice() {
+    if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        document.getElementById('voiceIndicator').classList.remove('speaking');
+    } else {
+        testVoice();
+    }
+}
+
+function announcePrediction(teams, bet, total, confidence) {
+    var msg = 'Внимание! Матч ' + teams + '. Прогноз: ' + bet + ' ' + total.toFixed(1) + 
+              '. Уверенность ' + Math.round(confidence) + ' процентов.';
+    if (confidence > 85) msg += ' Рекомендую ставить!';
+    speak(msg, 'urgent');
+}
+
+// ============================================================
+// УПРАВЛЕНИЕ УВЕДОМЛЕНИЯМИ
+// ============================================================
+function requestNotificationPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+    }
+}
+
+function sendNotification(title, body, vibrate) {
+    if (!settings.notifications) return;
+    if ('Notification' in window && Notification.permission === 'granted') {
+        var options = { body: body, icon: 'icon.png' };
+        if (vibrate && settings.vibration) {
+            options.vibrate = [200, 100, 200];
+        }
+        new Notification(title, options);
+    }
+    if (settings.sound) {
+        playSound('notification');
+    }
+    if (vibrate && settings.vibration && navigator.vibrate) {
+        navigator.vibrate([200, 100, 200]);
+    }
+}
+
+function playSound(type) {
+    try {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'notification') {
+            osc.frequency.value = 800;
+            osc.type = 'sine';
+            gain.gain.value = 0.1;
+            osc.start();
+            setTimeout(function() { try { osc.stop(); } catch(e) {} }, 150);
+        } else if (type === 'alert') {
+            osc.frequency.value = 600;
+            osc.type = 'square';
+            gain.gain.value = 0.15;
+            osc.start();
+            setTimeout(function() { try { osc.stop(); } catch(e) {} }, 300);
+        } else if (type === 'victory') {
+            osc.frequency.value = 1000;
+            osc.type = 'sine';
+            gain.gain.value = 0.1;
+            osc.start();
+            setTimeout(function() { try { osc.frequency.value = 1200; } catch(e) {} setTimeout(function() { try { osc.stop(); } catch(e) {} }, 200); }, 200);
+        } else if (type === 'defeat') {
+            osc.frequency.value = 300;
+            osc.type = 'sawtooth';
+            gain.gain.value = 0.1;
+            osc.start();
+            setTimeout(function() { try { osc.stop(); } catch(e) {} }, 400);
+        }
+    } catch(e) {}
+}
+
+function scheduleReminder(idx) {
+    var teamA = getMatchStr(idx, 'teamA') || 'Команда А';
+    var teamB = getMatchStr(idx, 'teamB') || 'Команда Б';
+    sendNotification('⏰ Напоминание о матче!', teamA + ' — ' + teamB + ' через 15 минут', true);
+    speak('Напоминаю о матче ' + teamA + ' против ' + teamB + ' через 15 минут', 'urgent');
+}
+
+function notifyStrongSignal(teams, bet, confidence) {
+    if (!settings.strongSignal) return;
+    var title = '🚀 СИЛЬНЫЙ СИГНАЛ!';
+    var body = teams + ': ' + bet + ' с уверенностью ' + Math.round(confidence) + '%';
+    sendNotification(title, body, true);
+    speak(title + '. ' + body, 'urgent');
+    if (settings.sound) playSound('alert');
+}
+
+// ============================================================
+// ФОРМУЛА РАСЧЕТА (С НЕЙРОСЕТЬЮ)
+// ============================================================
+function calculatePrediction(data) {
+    var half1 = (data.q1a || 0) + (data.q1b || 0) + (data.q2a || 0) + (data.q2b || 0);
+    var q1 = (data.q1a || 0) + (data.q1b || 0);
+    var q2 = (data.q2a || 0) + (data.q2b || 0);
+    var q3 = (data.q3a || 0) + (data.q3b || 0);
+    var q4 = (data.q4a || 0) + (data.q4b || 0);
+    var gap = Math.abs(((data.q1a || 0) + (data.q2a || 0)) - ((data.q1b || 0) + (data.q2b || 0)));
+    var avg = data.leagueAvg || 95;
+    var coef = data.coef || 1;
+
+    var homeFactor = 1;
+    if (data.homeTeam === 'home') homeFactor = 1.05;
+    else if (data.homeTeam === 'away') homeFactor = 0.95;
+
+    var h2hFactor = 1;
+    if (data.h2hAvg && data.h2hAvg > 0 && avg > 0) {
+        h2hFactor = data.h2hAvg / avg;
+        h2hFactor = Math.max(0.7, Math.min(1.3, h2hFactor));
+    }
+
+    var adaptiveThreshold = 20;
+    if (data.league === 'NBA') adaptiveThreshold = 15;
+    else if (data.league === 'Euroleague') adaptiveThreshold = 18;
+    else if (data.league === 'China' || data.league === 'Australia') adaptiveThreshold = 22;
+
+    var alpha = avg > 0 ? half1 / avg : 1;
+    var delta = q1 > 0 ? (q2 - q1) / q1 : 0;
+    var press = Math.max(0.1, Math.min(1, 1 - gap / 50));
+
+    var base = half1 * alpha * (1 + delta) * press;
+    var adjusted = base * homeFactor * h2hFactor * coef;
+
+    var half2 = adjusted;
+    var half3 = q3 > 0 ? q3 * (1 + delta * 0.3) * press : adjusted * 0.48;
+    var half4 = q4 > 0 ? q4 * (1 + delta * 0.3) * press : adjusted * 0.52;
+
+    var total = half1 + half2 + half3 + half4;
+    var line = data.line || 0;
+    var deviation = line > 0 ? (Math.abs(total - line) / line * 100) : 0;
+    var bet = total < line ? 'ТМ' : 'ТБ';
+    var confidence = Math.min(95, Math.max(50, 50 + deviation * 0.6));
+
+    // Прогноз нейросети
+    var nnInputs = [
+        half1 / avg,
+        q1 / (avg * 2),
+        q2 / (avg * 2),
+        q3 / (avg * 2),
+        q4 / (avg * 2),
+        homeFactor,
+        h2hFactor,
+        coef
+    ];
+    var nnPrediction = neuralNetwork.predict(nnInputs);
+
+    // Ансамбль: 70% нейросеть, 30% классическая формула
+    var ensembleTotal = nnPrediction * 0.7 + total * 0.3;
+    var ensembleBet = ensembleTotal < line ? 'ТМ' : 'ТБ';
+    var ensembleConfidence = Math.min(95, Math.max(50, confidence + 5));
+
+    return {
+        total: total,
+        half1: half1,
+        half2: half2,
+        half3: half3,
+        half4: half4,
+        bet: bet,
+        deviation: deviation,
+        confidence: confidence,
+        alpha: alpha,
+        delta: delta,
+        press: press,
+        homeFactor: homeFactor,
+        h2hFactor: h2hFactor,
+        threshold: adaptiveThreshold,
+        nnPrediction: nnPrediction,
+        ensembleTotal: ensembleTotal,
+        ensembleBet: ensembleBet,
+        ensembleConfidence: ensembleConfidence
+    };
+}
+
+// ============================================================
+// ОСНОВНЫЕ ФУНКЦИИ
+// ============================================================
+function getMatches() {
+    try { var d = localStorage.getItem('impulse_matches_v4'); return d ? JSON.parse(d) : []; } catch(e) { return []; }
+}
+
+function setMatches(m) {
+    try { 
+        localStorage.setItem('impulse_matches_v4', JSON.stringify(m)); 
+    } catch(e) {
+        if (e.name === 'QuotaExceededError' && m.length > 100) {
+            var trimmed = m.slice(0, 100);
+            try {
+                localStorage.setItem('impulse_matches_v4', JSON.stringify(trimmed));
+            } catch(e2) {}
+        }
+    }
+}
+
+function getMatchVal(idx, field) {
+    var el = document.querySelector('.match-input[data-match="' + idx + '"][data-field="' + field + '"]');
+    if (!el) return NaN;
+    var v = parseFloat(el.value);
+    return isNaN(v) ? NaN : v;
+}
+
+function getMatchStr(idx, field) {
+    var el = document.querySelector('.match-input[data-match="' + idx + '"][data-field="' + field + '"]');
+    return el ? el.value : '';
+}
+
+function getMatchSelect(idx, field) {
+    var el = document.querySelector('.match-input[data-match="' + idx + '"][data-field="' + field + '"]');
+    return el ? el.value : '';
+}
+
+function getLeagueName(idx) {
+    return getMatchSelect(idx, 'league') || 'auto';
+}
+
+function getCustomLeagueAvg(idx) {
+    return getMatchStr(idx, 'customLeagueAvg');
+}
+
+function getHomeTeam(idx) {
+    return getMatchSelect(idx, 'homeTeam') || '';
+}
+
+function getH2HAvg(idx) {
+    return getMatchVal(idx, 'h2hAvg');
+}
+
+function getFormulaConfig() {
+    try { var d = localStorage.getItem('impulse_formula_config_v4'); return d ? JSON.parse(d) : { formula: 'default' }; } catch(e) { return { formula: 'default' }; }
+}
+
+function getThreshold() {
+    try { var v = parseFloat(localStorage.getItem('impulse_threshold_v4')); return isNaN(v) ? 20 : v; } catch(e) { return 20; }
+}
+
+function getOdd() {
+    try { var v = parseFloat(localStorage.getItem('impulse_odd_v4')); return isNaN(v) ? 1.85 : v; } catch(e) { return 1.85; }
+}
+
+function getLeagueAvgValue() {
+    try { var v = parseFloat(localStorage.getItem('impulse_league_avg_v4')); return isNaN(v) ? 95 : v; } catch(e) { return 95; }
+}
+
+// ============================================================
+// АВТО-ОПРЕДЕЛЕНИЕ ЛИГИ
+// ============================================================
+function autoDetectLeague(idx) {
+    var teamA = getMatchStr(idx, 'teamA') || '';
+    var teamB = getMatchStr(idx, 'teamB') || '';
+    var select = document.querySelector('.match-input[data-match="' + idx + '"][data-field="league"]');
+    var detectedEl = document.getElementById('detectedLeague' + idx);
+    if (select && select.value === 'auto') {
+        var league = getLeagueByKeywords(teamA, teamB);
+        if (league && detectedEl) {
+            detectedEl.textContent = '→ ' + LEAGUES[league].emoji + ' ' + LEAGUES[league].name;
+        } else if (detectedEl) {
+            detectedEl.textContent = '';
+        }
+        debouncedCalcPreview(idx);
+    }
+}
+
+// ============================================================
+// DEBOUNCE ДЛЯ CALC PREVIEW
+// ============================================================
+var debounceTimers = {};
+
+function debouncedCalcPreview(idx) {
+    clearTimeout(debounceTimers[idx]);
+    debounceTimers[idx] = setTimeout(function() {
+        calcPreview(idx);
+    }, 300);
+}
+
+// ============================================================
+// ПРОГНОЗ (ОБНОВЛЕН)
+// ============================================================
+var previewData = {};
+
+function calcPreview(idx) {
+    var q1a = getMatchVal(idx, 'q1a'),
+        q1b = getMatchVal(idx, 'q1b'),
+        q2a = getMatchVal(idx, 'q2a'),
+        q2b = getMatchVal(idx, 'q2b'),
+        q3a = getMatchVal(idx, 'q3a'),
+        q3b = getMatchVal(idx, 'q3b'),
+        q4a = getMatchVal(idx, 'q4a'),
+        q4b = getMatchVal(idx, 'q4b'),
+        line = getMatchVal(idx, 'line');
+    
+    var league = getLeagueName(idx);
+    var customAvg = getCustomLeagueAvg(idx);
+    var homeTeam = getHomeTeam(idx);
+    var h2hAvg = getH2HAvg(idx);
+    
+    var preview = document.getElementById('preview' + idx);
+    if (!preview) return;
+    
+    var hasData = !isNaN(q1a) && !isNaN(q1b) && !isNaN(q2a) && !isNaN(q2b) && !isNaN(line);
+    if (!hasData) {
+        preview.classList.remove('show');
+        var saveBtn = document.getElementById('saveBtn' + idx);
+        if (saveBtn) saveBtn.disabled = true;
+        previewData[idx] = null;
+        return;
+    }
+    
+    var avg = getLeagueAvg(league, customAvg);
+    var coef = getLeagueCoef(league);
+    
+    var data = {
+        q1a: q1a, q1b: q1b, q2a: q2a, q2b: q2b,
+        q3a: q3a, q3b: q3b, q4a: q4a, q4b: q4b,
+        line: line,
+        league: league,
+        leagueAvg: avg,
+        coef: coef,
+        homeTeam: homeTeam,
+        h2hAvg: h2hAvg
+    };
+    
+    var result = calculatePrediction(data);
+    var threshold = getThreshold();
+    var decision = result.deviation >= threshold ? '✅ СТАВИТЬ' : '⏸️ ПРОПУСТИТЬ';
+    
+    document.getElementById('p-total' + idx).textContent = Math.round(result.ensembleTotal * 10) / 10;
+    document.getElementById('p-half1-' + idx).textContent = Math.round(result.half1 * 10) / 10;
+    document.getElementById('p-half2-' + idx).textContent = Math.round(result.half2 * 10) / 10;
+    document.getElementById('p-q3-' + idx).textContent = Math.round(result.half3 * 10) / 10;
+    document.getElementById('p-q4-' + idx).textContent = Math.round(result.half4 * 10) / 10;
+    
+    var betEl = document.getElementById('p-bet' + idx);
+    betEl.textContent = result.ensembleBet + ' ' + line;
+    betEl.className = 'preview-bet ' + (result.ensembleBet === 'ТМ' ? 'bet-tm' : 'bet-tb');
+    
+    document.getElementById('p-deviation' + idx).textContent = Math.round(result.deviation) + '%';
+    var decEl = document.getElementById('p-decision' + idx);
+    decEl.textContent = decision;
+    decEl.style.color = result.deviation >= threshold ? 'var(--green)' : 'var(--yellow)';
+    
+    document.getElementById('p-alpha' + idx).textContent = 'α ' + (Math.round(result.alpha * 100) / 100);
+    document.getElementById('p-delta' + idx).textContent = 'δ ' + (result.delta > 0 ? '+' : '') + (Math.round(result.delta * 1000) / 1000);
+    document.getElementById('p-press' + idx).textContent = 'P ' + (Math.round(result.press * 100) / 100);
+    document.getElementById('p-formula' + idx).textContent = getLeagueEmoji(league);
+    
+    document.getElementById('p-home' + idx).textContent = result.homeFactor > 1 ? '🏠 +5%' : result.homeFactor < 1 ? '🏠 -5%' : '—';
+    document.getElementById('p-h2h' + idx).textContent = result.h2hFactor !== 1 ? '📊 ' + Math.round(result.h2hFactor * 100) + '%' : '—';
+    document.getElementById('p-nn' + idx).textContent = '🧠 ' + Math.round(result.nnPrediction);
+    
+    preview.classList.add('show');
+    var saveBtn = document.getElementById('saveBtn' + idx);
+    if (saveBtn) saveBtn.disabled = false;
+    
+    var mainEl = document.getElementById('multiMain' + idx);
+    if (mainEl) mainEl.className = 'multi-item ' + (result.deviation >= threshold ? 'main' : 'skip');
+    
+    previewData[idx] = {
+        half1: result.half1,
+        half2: result.half2,
+        half3: result.half3,
+        half4: result.half4,
+        total: result.ensembleTotal,
+        alpha: result.alpha,
+        delta: result.delta,
+        P: result.press,
+        bet: result.ensembleBet,
+        line: line,
+        league: league,
+        leagueAvg: avg,
+        coef: coef,
+        q1a: q1a, q1b: q1b, q2a: q2a, q2b: q2b,
+        q3a: q3a, q3b: q3b, q4a: q4a, q4b: q4b,
+        deviation: result.deviation,
+        decision: decision,
+        threshold: threshold,
+        confidence: result.ensembleConfidence,
+        homeFactor: result.homeFactor,
+        h2hFactor: result.h2hFactor,
+        homeTeam: homeTeam,
+        h2hAvg: h2hAvg,
+        teamA: getMatchStr(idx, 'teamA'),
+        teamB: getMatchStr(idx, 'teamB'),
+        nnPrediction: result.nnPrediction
+    };
+    
+    updateMultiLine(idx, result.ensembleTotal, line, result.deviation, threshold);
+    runAIAnalysis(idx);
+    
+    if (result.deviation >= threshold && result.ensembleConfidence > 70) {
+        var teams = (getMatchStr(idx, 'teamA') || 'Команда А') + ' — ' + (getMatchStr(idx, 'teamB') || 'Команда Б');
+        notifyStrongSignal(teams, result.ensembleBet, result.ensembleConfidence);
+        if (settings.voice) {
+            announcePrediction(teams, result.ensembleBet, result.ensembleTotal, result.ensembleConfidence);
+        }
+    }
+}
+
+function updateMultiLine(idx, total, line, deviation, threshold) {
+    if (total === undefined || line === undefined || isNaN(total) || isNaN(line)) {
+        for (var i = 0; i < 3; i++) {
+            var b = document.getElementById('ml' + (i + 1) + '-' + idx);
+            if (b) b.textContent = '—';
+            var ba = document.getElementById('multiBar' + (i + 1) + '-' + idx);
+            if (ba) ba.style.width = '0%';
+        }
+        return;
+    }
+    var lines = [line - 2, line, line + 2];
+    for (var j = 0; j < 3; j++) {
+        var l = lines[j],
+            bet = total < l ? 'ТМ' : 'ТБ',
+            diff = Math.abs(total - l),
+            conf = Math.max(50, Math.min(95, Math.round(95 - diff * 0.6)));
+        var isMain = (j === 1),
+            showSkip = isMain && deviation < threshold;
+        var b2 = document.getElementById('ml' + (j + 1) + '-' + idx);
+        if (b2) {
+            b2.textContent = showSkip ? '⏸️ ПРОПУСК' : bet + ' ' + l;
+            b2.className = 'multi-bet ' + (showSkip ? 'skip' : bet === 'ТМ' ? 'tm' : 'tb');
+        }
+        var mc = document.getElementById('mc' + (j + 1) + '-' + idx);
+        if (mc) mc.textContent = showSkip ? 'Пропуск' : conf + '%';
+        var dot = document.getElementById('confDot' + (j + 1) + '-' + idx);
+        if (dot) {
+            if (showSkip) { dot.className = 'conf-dot';
+                dot.style.background = 'var(--yellow)'; } else dot.className = 'conf-dot ' + (conf >= 80 ? 'high' : conf >= 65 ? 'medium' : 'low');
+        }
+        var bar = document.getElementById('multiBar' + (j + 1) + '-' + idx);
+        if (bar) {
+            bar.style.width = (showSkip ? 30 : conf) + '%';
+            bar.className = 'multi-bar ' + (showSkip ? 'low' : conf >= 80 ? 'high' : conf >= 65 ? 'medium' : 'low');
+        }
+    }
+}
+
+// ============================================================
+// ИИ-МОДУЛЬ (ОБНОВЛЕН)
+// ============================================================
+function HybridAI() {
+    this.weights = this.loadWeights();
+}
+
+HybridAI.prototype.loadWeights = function() {
+    try { var d = localStorage.getItem('impulse_ai_weights_v4'); return d ? JSON.parse(d) : { alpha: 0.3, delta: 0.25, press: 0.2, league: 0.15, trend: 0.1, bias: 0 }; } catch(e) { return { alpha: 0.3, delta: 0.25, press: 0.2, league: 0.15, trend: 0.1, bias: 0 }; }
+};
+
+HybridAI.prototype.saveWeights = function() {
+    try { localStorage.setItem('impulse_ai_weights_v4', JSON.stringify(this.weights)); } catch(e) {}
+};
+
+HybridAI.prototype.getTrend = function() {
+    var m = getMatches(),
+        r = m.slice(0, 10);
+    if (r.length < 3) return 0.5;
+    var c = 0;
+    for (var i = 0; i < r.length; i++) { if (r[i].correct === true) c++; }
+    return c / r.length;
+};
+
+HybridAI.prototype.predict = function(data) {
+    var h = data.half1,
+        a = data.alpha,
+        d = data.delta,
+        P = data.P,
+        avg = data.leagueAvg;
+    var base = h * a * (1 + d) * P;
+    var w = this.weights.alpha * (h / avg) + this.weights.delta * (d + 0.5) + this.weights.press * P + this.weights.league * (avg / 95) + this.weights.trend * this.getTrend() + this.weights.bias;
+    return { prediction: Math.round(base * (0.8 + 0.4 * w) * 10) / 10, confidence: Math.min(95, Math.max(50, 50 + w * 30)) };
+};
+
+HybridAI.prototype.train = function() {
+    var m = getMatches(),
+        r = [];
+    for (var i = 0; i < m.length; i++) { if (m[i].correct !== null) r.push(m[i]); }
+    if (r.length < 5) return;
+    var w = 0;
+    for (var j = 0; j < r.length; j++) { if (r[j].correct) w++; }
+    var a = w / r.length;
+    this.weights.alpha = 0.2 + a * 0.3;
+    this.weights.delta = 0.15 + a * 0.25;
+    this.weights.press = 0.1 + a * 0.25;
+    this.weights.league = 0.1 + a * 0.15;
+    this.weights.trend = 0.05 + a * 0.15;
+    this.weights.bias = (a - 0.5) * 0.3;
+    this.saveWeights();
+};
+
+HybridAI.prototype.analyze = function(idx) {
+    var data = previewData ? previewData[idx] : null;
+    if (!data) return { advice: 'Заполните данные', confidence: 0, tags: ['нет данных'] };
+    var res = this.predict(data),
+        diff = Math.abs(data.total - data.line),
+        threshold = getThreshold();
+    var deviation = data.line > 0 ? (diff / data.line * 100) : 0,
+        advice = '',
+        tags = [];
+    if (deviation < threshold) {
+        advice = '⏸️ Отклонение ' + Math.round(deviation) + '% < порога ' + threshold + '%. Пропустить.';
+        tags.push('⏸️ пропуск');
+    } else if (data.bet === 'ТМ' && diff > 0) {
+        advice = '📉 ТМ с запасом ' + Math.round(deviation) + '%. Ставка.';
+        tags.push('📉 ТМ ' + Math.round(deviation) + '%');
+    } else if (data.bet === 'ТБ' && diff > 0) {
+        advice = '📈 ТБ с запасом ' + Math.round(deviation) + '%. Ставка.';
+        tags.push('📈 ТБ ' + Math.round(deviation) + '%');
+    } else {
+        advice = '⚖️ Отклонение ' + Math.round(deviation) + '%. Анализ.';
+        tags.push('⚖️ средний');
+    }
+    if (this.getTrend() > 0.6) {
+        advice += ' 🔥 Хорошая форма!';
+        tags.push('🔥 форма');
+    }
+    if (data.homeFactor > 1) {
+        tags.push('🏠 арена +5%');
+    } else if (data.homeFactor < 1) {
+        tags.push('🏠 арена -5%');
+    }
+    if (data.h2hFactor && data.h2hFactor !== 1) {
+        tags.push('📊 H2H ' + Math.round(data.h2hFactor * 100) + '%');
+    }
+    if (data.nnPrediction) {
+        tags.push('🧠 нейросеть ' + Math.round(data.nnPrediction));
+    }
+    return { advice: advice, confidence: res.confidence, tags: tags };
+};
+
+var hybridAI = new HybridAI();
+
+// ============================================================
+// A/B ТЕСТИРОВАНИЕ СТРАТЕГИЙ
+// ============================================================
+var strategies = [
+    { id: 'conservative', name: 'Консервативная', threshold: 25, minConfidence: 65, stakeSize: 2 },
+    { id: 'moderate', name: 'Умеренная', threshold: 20, minConfidence: 60, stakeSize: 4 },
+    { id: 'aggressive', name: 'Агрессивная', threshold: 15, minConfidence: 55, stakeSize: 6 }
+];
+
+var strategyResults = {};
+var bankrolls = {};
+
+function initStrategies() {
+    strategies.forEach(function(s) {
+        if (!strategyResults[s.id]) {
+            strategyResults[s.id] = { totalBets: 0, wins: 0, loss: 0, bankroll: 1000, currentStreak: 0, bestStreak: 0 };
+            bankrolls[s.id] = [1000];
+        }
+    });
+}
+
+function evaluateStrategies(match, result) {
+    var evals = [];
+    strategies.forEach(function(s) {
+        var shouldBet = result.deviation >= s.threshold && result.confidence >= s.minConfidence;
+        var stake = shouldBet ? (strategyResults[s.id].bankroll * s.stakeSize / 100) : 0;
+        evals.push({
+            strategyId: s.id,
+            name: s.name,
+            shouldBet: shouldBet,
+            stake: stake,
+            bankroll: strategyResults[s.id].bankroll
+        });
+    });
+    return evals;
+}
+
+function recordStrategyResult(strategyId, won, stake, odd) {
+    var r = strategyResults[strategyId];
+    if (!r) return;
+    r.totalBets++;
+    if (won) {
+        r.wins++;
+        r.currentStreak = r.currentStreak > 0 ? r.currentStreak + 1 : 1;
+        r.bankroll += stake * (odd - 1);
+        if (r.currentStreak > r.bestStreak) r.bestStreak = r.currentStreak;
+    } else {
+        r.loss++;
+        r.currentStreak = r.currentStreak < 0 ? r.currentStreak - 1 : -1;
+        r.bankroll -= stake;
+    }
+    bankrolls[strategyId].push(r.bankroll);
+    saveStrategyData();
+}
+
+function saveStrategyData() {
+    try {
+        localStorage.setItem('impulse_strategy_data_v4', JSON.stringify({ results: strategyResults, bankrolls: bankrolls }));
+    } catch(e) {}
+}
+
+function loadStrategyData() {
+    try {
+        var d = localStorage.getItem('impulse_strategy_data_v4');
+        if (d) {
+            var data = JSON.parse(d);
+            strategyResults = data.results || {};
+            bankrolls = data.bankrolls || {};
+        }
+    } catch(e) {}
+    initStrategies();
+}
+
+function getBestStrategy() {
+    var best = null,
+        bestROI = -Infinity;
+    for (var id in strategyResults) {
+        var r = strategyResults[id];
+        if (r.totalBets >= 3) {
+            var roi = ((r.bankroll - 1000) / 1000) * 100;
+            if (roi > bestROI) {
+                bestROI = roi;
+                best = strategies.find(function(s) { return s.id === id; });
+            }
+        }
+    }
+    return best;
+}
+
+// ============================================================
+// ОБНОВЛЕНИЕ БАНКА В ХЕДЕРЕ
+// ============================================================
+function updateBankDisplay() {
+    var matches = getMatches();
+    var rated = matches.filter(function(m) { return m.correct !== null; });
+    var odd = getOdd();
+    var bank = 1000;
+    rated.forEach(function(m) {
+        if (m.correct === true) { bank += (odd - 1); }
+        else { bank -= 1; }
+    });
+    document.getElementById('bankDisplay').textContent = Math.round(bank) + ' юн.';
+}
+
+// ============================================================
+// СОХРАНЕНИЕ (ОБНОВЛЕНО)
+// ============================================================
+function saveMatch(idx) {
+    var data = previewData[idx];
+    if (!data) { alert('❌ Нет данных'); return; }
+    
+    var actualEl = document.querySelector('.match-input[data-match="' + idx + '"][data-field="actual"]');
+    var actual = actualEl && actualEl.value !== '' && !isNaN(+actualEl.value) ? +actualEl.value : null;
+    var correct = actual !== null ? (data.bet === 'ТМ' ? actual < data.line : actual > data.line) : null;
+    var config = getFormulaConfig();
+    var odd = getOdd();
+    
+    // Обучение нейросети
+    if (correct !== null && data.nnPrediction) {
+        var nnInputs = [
+            data.half1 / data.leagueAvg,
+            data.q1a / (data.leagueAvg * 2),
+            data.q1b / (data.leagueAvg * 2),
+            data.q2a / (data.leagueAvg * 2),
+            data.q2b / (data.leagueAvg * 2),
+            data.homeFactor,
+            data.h2hFactor,
+            data.coef || 1
+        ];
+        var target = actual / data.line;
+        neuralNetwork.train(nnInputs, Math.min(1, Math.max(0, target)));
+    }
+    
+    var match = {
+        id: Date.now() + idx,
+        date: new Date().toLocaleDateString('ru'),
+        time: new Date().toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' }),
+        teamA: data.teamA || 'Команда А',
+        teamB: data.teamB || 'Команда Б',
+        league: data.league || 'auto',
+        half1: data.half1,
+        half2: data.half2,
+        half3: data.half3,
+        half4: data.half4,
+        total: data.total,
+        line: data.line,
+        bet: data.bet,
+        alpha: data.alpha,
+        delta: data.delta,
+        P: data.P,
+        actual: actual,
+        correct: correct,
+        q1a: data.q1a, q1b: data.q1b, q2a: data.q2a, q2b: data.q2b,
+        q3a: data.q3a, q3b: data.q3b, q4a: data.q4a, q4b: data.q4b,
+        formula: config.formula || 'default',
+        leagueAvg: data.leagueAvg || 95,
+        coef: data.coef || 1,
+        deviation: data.deviation || 0,
+        decision: data.decision || '—',
+        threshold: data.threshold || 20,
+        confidence: data.confidence || 0,
+        homeFactor: data.homeFactor || 1,
+        h2hFactor: data.h2hFactor || 1,
+        homeTeam: data.homeTeam || '',
+        h2hAvg: data.h2hAvg || null,
+        nnPrediction: data.nnPrediction || null
+    };
+    
+    var matches = getMatches();
+    matches.unshift(match);
+    setMatches(matches);
+    
+    if (correct !== null) {
+        var evals = evaluateStrategies(match, data);
+        evals.forEach(function(e) {
+            if (e.shouldBet) {
+                recordStrategyResult(e.strategyId, correct, e.stake, odd);
+            }
+        });
+    }
+    
+    hybridAI.train();
+    
+    var inputs = document.querySelectorAll('.match-input[data-match="' + idx + '"]');
+    for (var i = 0; i < inputs.length; i++) { 
+        if (inputs[i].dataset.field !== 'actual') {
+            inputs[i].value = ''; 
+        }
+    }
+    document.getElementById('preview' + idx).classList.remove('show');
+    document.getElementById('saveBtn' + idx).disabled = true;
+    previewData[idx] = null;
+    document.getElementById('aiAdvisor' + idx).classList.remove('show');
+    
+    updateAccuracy();
+    updateBankDisplay();
+    saveInputData();
+    
+    if (correct !== null) {
+        var msg = correct ? '✅ Верно! ' + match.bet + ' ' + match.line : '❌ Неверно. ' + match.bet + ' ' + match.line;
+        sendNotification('📊 Результат матча', match.teamA + ' — ' + match.teamB + ': ' + msg, false);
+        if (settings.sound) playSound(correct ? 'victory' : 'defeat');
+    }
+    
+    alert('✅ Матч сохранён! Нейросеть обновлена.');
+}
+
+// ============================================================
+// ИСТОРИЯ
+// ============================================================
+var currentFilter = 'all';
+
+function setFilter(filter) {
+    currentFilter = filter;
+    var btns = document.querySelectorAll('.filter-btn');
+    btns.forEach(function(b) {
+        b.classList.toggle('active', b.dataset.filter === filter);
+    });
+    renderHistory();
+}
+
+function renderHistory() {
+    var search = (document.getElementById('searchInp') ? document.getElementById('searchInp').value : '').toLowerCase();
+    var matches = getMatches();
+    
+    if (currentFilter !== 'all') {
+        matches = matches.filter(function(m) {
+            if (currentFilter === 'tm') return m.bet === 'ТМ';
+            if (currentFilter === 'tb') return m.bet === 'ТБ';
+            if (currentFilter === 'win') return m.correct === true;
+            if (currentFilter === 'loss') return m.correct === false;
+            if (currentFilter === 'skip') return m.deviation < m.threshold;
+            return true;
+        });
+    }
+    
+    if (search) {
+        matches = matches.filter(function(m) {
+            var nm = (m.teamA || '') + (m.teamB || '');
+            return nm.toLowerCase().indexOf(search) !== -1;
+        });
+    }
+    
+    var rated = matches.filter(function(m) { return m.correct !== null; });
+    var wins = rated.filter(function(m) { return m.correct; }).length;
+    
+    document.getElementById('s-total').textContent = matches.length;
+    document.getElementById('s-wins').textContent = wins;
+    var acc = rated.length ? Math.round(wins / rated.length * 100) : null;
+    document.getElementById('s-acc').textContent = acc !== null ? acc + '%' : '—';
+    
+    var odd = getOdd();
+    var roi = 0;
+    rated.forEach(function(m) {
+        if (m.correct === true) roi += odd - 1;
+        else roi -= 1;
+    });
+    document.getElementById('s-roi').textContent = roi !== 0 ? (roi > 0 ? '+' : '') + roi.toFixed(1) + ' юн.' : '0 юн.';
+    
+    var list = document.getElementById('matchList');
+    if (!matches.length) {
+        list.innerHTML = '<div style="text-align:center;padding:40px 20px;color:var(--text-muted);">Матчей нет</div>';
+        return;
+    }
+    
+    var html = '';
+    for (var m = 0; m < Math.min(50, matches.length); m++) {
+        var mt = matches[m],
+            isSkip = mt.deviation < mt.threshold;
+        var confidenceColor = mt.confidence >= 80 ? 'var(--green)' : mt.confidence >= 65 ? 'var(--yellow)' : 'var(--red)';
+        html += '<div class="match-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;">' +
+            '<div><div style="font-weight:600;">' + (mt.teamA || '?') + ' — ' + (mt.teamB || '?') + '</div>' +
+            '<div style="font-size:9px;color:var(--text-muted);margin-top:3px;">' + (mt.league || '?') + ' · ' + (mt.date || '?') + ' ' + (mt.time || '') + '</div></div>' +
+            '<span style="font-size:9px;background:rgba(124,110,255,0.1);color:var(--accent);padding:2px 10px;border-radius:10px;">' + (mt.bet || '—') + '</span>' +
+            '</div>' +
+            '<div class="match-nums">' +
+            '<div class="mnum"><div class="mnum-val">' + (mt.half1 || '—') + '</div><div class="mnum-lbl">1-я</div></div>' +
+            '<div class="mnum"><div class="mnum-val">' + (mt.half2 || '—') + '</div><div class="mnum-lbl">2-я</div></div>' +
+            '<div class="mnum"><div class="mnum-val">' + (mt.total || '—') + '</div><div class="mnum-lbl">прогноз</div></div>' +
+            '<div class="mnum"><div class="mnum-val">' + (mt.line || '—') + '</div><div class="mnum-lbl">линия</div></div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:13px;align-items:center;">' +
+            '<span>' + (mt.correct === true ? '✅' : mt.correct === false ? '❌' : '⏳') + ' ' + (isSkip ? '⏸️' : '') + 
+            ' <span style="font-size:9px;color:' + confidenceColor + ';">' + (mt.confidence ? Math.round(mt.confidence) + '%' : '') + '</span></span>' +
+            '<span style="font-size:10px;color:var(--text-muted);">' + (mt.formula || 'Стандартная') + ' ' + (mt.deviation ? Math.round(mt.deviation) + '%' : '') + '</span>' +
+            '</div>' +
+            '</div>';
+    }
+    list.innerHTML = html;
+    updateBankDisplay();
+}
+
+// ============================================================
+// СТАТИСТИКА
+// ============================================================
+function renderStats() {
+    var matches = getMatches();
+    var rated = matches.filter(function(m) { return m.correct !== null; });
+    
+    var streak = 0,
+        best = 0;
+    if (rated.length) {
+        streak = 1;
+        for (var s = 1; s < rated.length; s++) {
+            if (rated[s].correct === rated[s - 1].correct) streak++;
+            else break;
+        }
+        var cur = 0;
+        for (var t = 0; t < rated.length; t++) {
+            if (t === 0 || rated[t].correct === rated[t - 1].correct) cur++;
+            else cur = 1;
+            if (rated[t].correct && cur > best) best = cur;
+        }
+    }
+    document.getElementById('streakVal').textContent = rated.length ? (rated[0].correct ? '✅' : '❌') + ' ' + streak : '—';
+    document.getElementById('bestStreak').textContent = best || '—';
+    
+    var odd = getOdd();
+    var bank = 1000;
+    var bets = 0;
+    rated.forEach(function(m) {
+        if (m.correct === true) { bank += (odd - 1); }
+        else { bank -= 1; }
+        bets++;
+    });
+    document.getElementById('bankCurrent').textContent = Math.round(bank);
+    var change = bank - 1000;
+    var changeEl = document.getElementById('bankChange');
+    changeEl.textContent = (change >= 0 ? '+' : '') + change;
+    changeEl.style.color = change >= 0 ? 'var(--green)' : 'var(--red)';
+    document.getElementById('bankBets').textContent = bets;
+    
+    var bankChart = document.getElementById('bankChart');
+    var bankHistory = [1000];
+    var currentBank = 1000;
+    rated.slice().reverse().forEach(function(m) {
+        if (m.correct === true) currentBank += (odd - 1);
+        else currentBank -= 1;
+        bankHistory.push(currentBank);
+    });
+    var maxBank = Math.max.apply(null, bankHistory);
+    var minBank = Math.min.apply(null, bankHistory);
+    var range = maxBank - minBank || 1;
+    var chartHtml = '';
+    bankHistory.forEach(function(b) {
+        var height = ((b - minBank) / range * 80) + 20;
+        var color = b >= 1000 ? 'var(--green)' : 'var(--red)';
+        chartHtml += '<div class="chart-bar"><div class="fill" style="height:' + height + '%;background:' + color + ';"></div></div>';
+    });
+    bankChart.innerHTML = chartHtml;
+    
+    var formulaStats = {};
+    var formulaROI = {};
+    for (var f = 0; f < rated.length; f++) {
+        var m = rated[f];
+        var key = m.formula || 'default';
+        if (!formulaStats[key]) formulaStats[key] = { total: 0, wins: 0 };
+        formulaStats[key].total++;
+        if (m.correct === true) formulaStats[key].wins++;
+        if (!formulaROI[key]) formulaROI[key] = 0;
+        if (m.correct === true) formulaROI[key] += odd - 1;
+        else formulaROI[key] -= 1;
+    }
+    var bestKey = null,
+        bestAcc = 0;
+    for (var key in formulaStats) {
+        var d = formulaStats[key];
+        var a = d.total ? Math.round(d.wins / d.total * 100) : 0;
+        if (a > bestAcc && d.total >= 2) { bestAcc = a;
+            bestKey = key; }
+    }
+    var bestBlock = document.getElementById('bestFormulaBlock');
+    if (bestKey && bestAcc > 0) {
+        var roi2 = formulaROI[bestKey] || 0;
+        var nameMap = { 'default': 'Стандартная', 'aggressive': 'Агрессивная', 'conservative': 'Консервативная', 'china': 'Китайская', 'australia': 'Австралийская', 'europe': 'Европейская' };
+        bestBlock.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<div><span style="font-size:20px;font-weight:700;color:var(--green);">' + bestAcc + '%</span>' +
+            '<span style="font-size:11px;color:var(--text-muted);margin-left:8px;">' + (nameMap[bestKey] || bestKey) + '</span></div>' +
+            '<div style="text-align:right;font-size:11px;color:' + (roi2 >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (roi2 >= 0 ? '+' : '') + roi2.toFixed(1) + ' юн.</div>' +
+            '</div><button class="btn" onclick="applyBestFormula()" style="margin-top:8px;">🔄 Применить лучшую (' + (nameMap[bestKey] || bestKey) + ')</button>';
+    } else {
+        bestBlock.innerHTML = '<div style="font-size:13px;color:var(--text-secondary);">Нужно минимум 2 матча для авто-подбора</div>';
+    }
+    
+    var strategyGrid = document.getElementById('strategyGrid');
+    var strategyHtml = '';
+    strategies.forEach(function(s) {
+        var r = strategyResults[s.id];
+        if (!r) { strategyHtml += '<div class="strategy-card"><div class="strategy-name">' + s.name + '</div><div style="font-size:11px;color:var(--text-muted);">Нет данных</div></div>'; return; }
+        var roi = r.totalBets ? ((r.bankroll - 1000) / 1000 * 100) : 0;
+        var isBest = getBestStrategy() && getBestStrategy().id === s.id;
+        var acc2 = r.totalBets ? Math.round(r.wins / r.totalBets * 100) : 0;
+        strategyHtml += '<div class="strategy-card ' + (isBest ? 'best' : '') + '">' +
+            '<div class="strategy-name">' + s.name + (isBest ? ' ⭐' : '') + '</div>' +
+            '<div class="strategy-roi" style="color:' + (roi >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%</div>' +
+            '<div class="strategy-stats">' + acc2 + '% (' + r.wins + '/' + r.totalBets + ') · Банк: ' + Math.round(r.bankroll) + '</div>' +
+            '<div class="strategy-stats">Ставка: ' + s.stakeSize + '% от банка</div>' +
+            '</div>';
+    });
+    strategyGrid.innerHTML = strategyHtml;
+    
+    var compEl = document.getElementById('formulaComparison');
+    var keys = Object.keys(formulaStats);
+    if (!keys.length) {
+        compEl.innerHTML = '<div style="color:var(--text-muted);font-size:13px;">Нет данных</div>';
+    } else {
+        var html = '';
+        var nameMap2 = { 'default': 'Стандартная', 'aggressive': 'Агрессивная', 'conservative': 'Консервативная', 'china': 'Китайская', 'australia': 'Австралийская', 'europe': 'Европейская' };
+        for (var c = 0; c < keys.length; c++) {
+            var k = keys[c],
+                d = formulaStats[k],
+                a = d.total ? Math.round(d.wins / d.total * 100) : 0;
+            var roi3 = formulaROI[k] || 0;
+            var color = a >= 60 ? 'var(--green)' : a >= 50 ? 'var(--yellow)' : 'var(--red)';
+            html += '<div style="background:var(--bg);border-radius:8px;padding:8px;text-align:center;border:1px solid var(--border);">' +
+                '<div style="font-weight:600;font-size:11px;">' + (nameMap2[k] || k) + '</div>' +
+                '<div style="color:' + color + ';font-size:18px;font-weight:700;">' + a + '%</div>' +
+                '<div style="font-size:9px;color:var(--text-muted);">' + d.wins + '/' + d.total + '</div>' +
+                '<div style="font-size:9px;color:' + (roi3 >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + (roi3 >= 0 ? '+' : '') + roi3.toFixed(1) + ' юн.</div>' +
+                '</div>';
+        }
+        compEl.innerHTML = html;
+    }
+    
+    var leagueStats = {};
+    for (var l = 0; l < rated.length; l++) {
+        var r = rated[l],
+            ln = r.league || 'Другая';
+        if (!leagueStats[ln]) leagueStats[ln] = { total: 0, wins: 0 };
+        leagueStats[ln].total++;
+        if (r.correct === true) leagueStats[ln].wins++;
+    }
+    var heatmapEl = document.getElementById('heatmapGrid');
+    var lk = Object.keys(leagueStats);
+    if (!lk.length) {
+        heatmapEl.innerHTML = '<div style="color:var(--text-muted);font-size:13px;">Нет данных</div>';
+    } else {
+        var h2 = '';
+        for (var lg = 0; lg < lk.length; lg++) {
+            var lk2 = lk[lg],
+                ld = leagueStats[lk2],
+                la = ld.total ? Math.round(ld.wins / ld.total * 100) : 0;
+            var color = la >= 60 ? '#34d399' : la >= 50 ? '#fbbf24' : '#f87171';
+            var opacity = 0.3 + (la / 100) * 0.7;
+            h2 += '<div class="heatmap-item">' +
+                '<span>' + lk2 + '</span>' +
+                '<span style="font-weight:700;color:' + color + ';">' + la + '%</span>' +
+                '</div>' +
+                '<div class="heatmap-bar" style="width:100%;background:var(--bg);"><div style="width:' + la + '%;height:100%;background:' + color + ';border-radius:4px;opacity:' + opacity + ';"></div></div>';
+        }
+        heatmapEl.innerHTML = h2;
+    }
+    
+    var lgEl = document.getElementById('leagueStatsGrid');
+    var lk3 = Object.keys(leagueStats);
+    if (!lk3.length) {
+        lgEl.innerHTML = '<div style="color:var(--text-muted);font-size:13px;">Нет данных</div>';
+    } else {
+        var h3 = '';
+        for (var lg2 = 0; lg2 < lk3.length; lg2++) {
+            var lk4 = lk3[lg2],
+                ld2 = leagueStats[lk4],
+                la2 = ld2.total ? Math.round(ld2.wins / ld2.total * 100) : 0;
+            var lc = la2 >= 60 ? 'var(--green)' : la2 >= 50 ? 'var(--yellow)' : 'var(--red)';
+            h3 += '<div style="background:var(--bg);border-radius:8px;padding:8px;text-align:center;border:1px solid var(--border);">' +
+                '<div style="font-weight:600;font-size:11px;">' + lk4 + '</div>' +
+                '<div style="color:' + lc + ';font-size:16px;font-weight:700;">' + la2 + '%</div>' +
+                '<div style="font-size:9px;color:var(--text-muted);">' + ld2.wins + '/' + ld2.total + '</div>' +
+                '</div>';
+        }
+        lgEl.innerHTML = h3;
+    }
+    
+    var typeStats = { TM: { total: 0, wins: 0 }, TB: { total: 0, wins: 0 } };
+    for (var tp = 0; tp < rated.length; tp++) {
+        var rm = rated[tp];
+        if (rm.bet === 'ТМ') { typeStats.TM.total++;
+            if (rm.correct) typeStats.TM.wins++; } else if (rm.bet === 'ТБ') { typeStats.TB.total++;
+            if (rm.correct) typeStats.TB.wins++; }
+    }
+    var typeEl = document.getElementById('typeAccuracy');
+    var tk = Object.keys(typeStats);
+    if (!tk.length) {
+        typeEl.innerHTML = '<div style="color:var(--text-muted);font-size:13px;">Нет данных</div>';
+    } else {
+        var h4 = '';
+        for (var tk2 = 0; tk2 < tk.length; tk2++) {
+            var tkey = tk[tk2],
+                td = typeStats[tkey],
+                ta = td.total ? Math.round(td.wins / td.total * 100) : 0;
+            var tc = ta >= 60 ? 'var(--green)' : ta >= 50 ? 'var(--yellow)' : 'var(--red)';
+            h4 += '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);">' +
+                '<span>' + tkey + '</span>' +
+                '<span style="color:' + tc + ';font-weight:700;">' + ta + '% (' + td.wins + '/' + td.total + ')</span></div>';
+        }
+        typeEl.innerHTML = h4;
+    }
+    
+    var chartEl = document.getElementById('chartBars');
+    var recent = rated.slice(0, 14).reverse();
+    if (!recent.length) {
+        chartEl.innerHTML = '<div style="color:var(--text-muted);font-size:11px;">Нет данных</div>';
+    } else {
+        var ch = '';
+        for (var ch2 = 0; ch2 < recent.length; ch2++) {
+            var hgt = recent[ch2].correct ? 80 : 40;
+            var clr = recent[ch2].correct ? 'var(--green)' : 'var(--red)';
+            ch += '<div class="chart-bar"><div class="fill" style="height:' + hgt + '%;background:' + clr + ';"></div></div>';
+        }
+        chartEl.innerHTML = ch;
+    }
+    updateBankDisplay();
+}
+
+function applyBestFormula() {
+    var matches = getMatches();
+    var rated = matches.filter(function(m) { return m.correct !== null; });
+    var formulaStats = {};
+    for (var f = 0; f < rated.length; f++) {
+        var m = rated[f];
+        var key = m.formula || 'default';
+        if (!formulaStats[key]) formulaStats[key] = { total: 0, wins: 0 };
+        formulaStats[key].total++;
+        if (m.correct === true) formulaStats[key].wins++;
+    }
+    var bestKey = null,
+        bestAcc = 0;
+    for (var key in formulaStats) {
+        var d = formulaStats[key];
+        var a = d.total ? Math.round(d.wins / d.total * 100) : 0;
+        if (a > bestAcc && d.total >= 2) { bestAcc = a;
+            bestKey = key; }
+    }
+    if (bestKey) {
+        try { localStorage.setItem('impulse_formula_config_v4', JSON.stringify({ formula: bestKey })); } catch(e) {}
+        alert('✅ Применена формула: ' + (bestKey));
+        location.reload();
+    } else alert('❌ Недостаточно данных для авто-подбора');
+}
+
+// ============================================================
+// ЕЖЕДНЕВНЫЙ ОТЧЁТ
+// ============================================================
+function generateDailyReport() {
+    var matches = getMatches();
+    var today = new Date().toLocaleDateString('ru');
+    var todayMatches = matches.filter(function(m) { return m.date === today; });
+    var el = document.getElementById('dailyReportContent');
+    if (!todayMatches.length) {
+        el.innerHTML = '<div style="color:var(--text-muted);font-size:13px;text-align:center;padding:20px 0;">Сегодня матчей нет</div>';
+        return;
+    }
+    var html = '<div style="font-size:11px;color:var(--text-secondary);margin-bottom:12px;">📅 ' + today + ' — ' + todayMatches.length + ' матчей</div>';
+    var winsToday = 0;
+    var totalToday = 0;
+    todayMatches.forEach(function(m) {
+        if (m.correct !== null) {
+            totalToday++;
+            if (m.correct) winsToday++;
+        }
+        var isSkip = m.deviation < m.threshold;
+        html += '<div class="daily-report-item">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<span style="font-weight:600;font-size:13px;">' + m.teamA + ' — ' + m.teamB + '</span>' +
+            '<span class="report-badge ' + (isSkip ? 'skip' : m.bet === 'ТМ' ? 'bet' : 'bet') + '">' +
+            (isSkip ? '⏸️ ПРОПУСК' : m.bet) +
+            (m.correct !== null ? (m.correct ? ' ✅' : ' ❌') : '') +
+            '</span>' +
+            '</div>' +
+            '<div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">' +
+            'Прогноз: ' + Math.round(m.total) + ' | Линия: ' + m.line + ' | Откл.: ' + Math.round(m.deviation) + '% | ' + (m.formula || 'Стандартная') +
+            '</div>' +
+            '<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">' + (m.league || '') + ' | Увер.: ' + (m.confidence ? Math.round(m.confidence) : '—') + '%</div>' +
+            '</div>';
+    });
+    if (totalToday > 0) {
+        var accToday = Math.round(winsToday / totalToday * 100);
+        html += '<div style="margin-top:12px;padding:12px;background:var(--bg);border-radius:8px;text-align:center;">' +
+            '📊 Точность сегодня: <span style="font-weight:700;color:' + (accToday >= 60 ? 'var(--green)' : accToday >= 50 ? 'var(--yellow)' : 'var(--red)') + ';">' +
+            accToday + '% (' + winsToday + '/' + totalToday + ')</span></div>';
+    }
+    el.innerHTML = html;
+}
+
+// ============================================================
+// ЭКСПОРТ CSV
+// ============================================================
+function exportCSV() {
+    var matches = getMatches();
+    if (!matches.length) { alert('❌ Нет данных для экспорта'); return; }
+    var headers = ['Дата', 'Время', 'Команда А', 'Команда Б', 'Лига', 'Прогноз', 'Линия', 'Итог', 'Результат', 'Отклонение', 'Уверенность'];
+    var rows = [headers.join(';')];
+    matches.forEach(function(m) {
+        var result = m.correct === true ? 'Верно' : m.correct === false ? 'Неверно' : 'Ожидание';
+        rows.push([
+            m.date || '', m.time || '', m.teamA || '', m.teamB || '',
+            m.league || '', m.bet || '', m.line || '', Math.round(m.total || 0),
+            result, Math.round(m.deviation || 0) + '%', Math.round(m.confidence || 0) + '%'
+        ].join(';'));
+    });
+    var blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'impulse_report_' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+}
+
+// ============================================================
+// ИНТЕРФЕЙС
+// ============================================================
+function switchTab(name) {
+    var names = ['input', 'history', 'stats', 'report', 'settings'];
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) { tabs[i].classList.toggle('active', names[i] === name); }
+    var pages = document.querySelectorAll('.page');
+    for (var j = 0; j < pages.length; j++) { pages[j].classList.remove('active'); }
+    var page = document.getElementById('page-' + name);
+    if (page) page.classList.add('active');
+    if (name === 'history') renderHistory();
+    if (name === 'stats') renderStats();
+    if (name === 'report') generateDailyReport();
+    updateDots();
+}
+
+function switchMatch(idx) {
+    var matchBtns = document.querySelectorAll('.tab[data-match]');
+    for (var i = 0; i < matchBtns.length; i++) { matchBtns[i].classList.toggle('active', i === idx); }
+    var containers = document.querySelectorAll('.match-container');
+    for (var j = 0; j < containers.length; j++) { containers[j].style.display = j === idx ? 'block' : 'none'; }
+    calcPreview(idx);
+}
+
+function onLeagueChange(idx) {
+    var select = document.querySelector('.match-input[data-match="' + idx + '"][data-field="league"]');
+    var custom = document.getElementById('customLeague' + idx);
+    if (select && custom) custom.style.display = select.value === 'custom' ? 'block' : 'none';
+    calcPreview(idx);
+    saveInputData();
+}
+
+function runAIAnalysis(idx) {
+    calcPreview(idx);
+    var advisor = document.getElementById('aiAdvisor' + idx);
+    if (!advisor) return;
+    var data = previewData[idx];
+    if (!data) { advisor.classList.remove('show'); return; }
+    advisor.classList.add('show');
+    var res = hybridAI.analyze(idx);
+    document.getElementById('aiAdvice' + idx).textContent = res.advice;
+    document.getElementById('aiConfidence' + idx).style.width = res.confidence + '%';
+    document.getElementById('aiConfLabel' + idx).textContent = res.confidence + '%';
+    var status = document.getElementById('aiStatus' + idx);
+    if (status) {
+        status.textContent = res.confidence > 70 ? '🔥 высокая' : res.confidence > 55 ? '⚖️ средняя' : '⚠️ низкая';
+        status.className = 'status ' + (res.confidence > 70 ? '' : res.confidence > 55 ? 'medium' : 'low');
+    }
+    var tagsEl = document.getElementById('aiTags' + idx);
+    if (tagsEl) {
+        var h = '';
+        for (var i = 0; i < res.tags.length; i++) { h += '<span class="tag">' + res.tags[i] + '</span>'; }
+        tagsEl.innerHTML = h;
+    }
+}
+
+function setTheme(name) {
+    document.body.className = 'theme-' + name;
+    try { localStorage.setItem('impulse_theme_v4', name); } catch(e) {}
+    var btns = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < btns.length; i++) { btns[i].classList.remove('active'); }
+    var btn = document.getElementById('btn-' + name);
+    if (btn) btn.classList.add('active');
+}
+
+function updateLeagueAvg() {
+    var v = parseFloat(document.getElementById('leagueAvg').value);
+    if (!isNaN(v) && v > 0) { try { localStorage.setItem('impulse_league_avg_v4', v); } catch(e) {} }
+}
+
+function updateThreshold() {
+    var v = parseFloat(document.getElementById('thresholdInput').value);
+    if (!isNaN(v) && v > 0 && v <= 100) {
+        try { localStorage.setItem('impulse_threshold_v4', v); } catch(e) {}
+        calcPreview(0);
+        calcPreview(1);
+    }
+}
+
+function updateOdd() {
+    var v = parseFloat(document.getElementById('oddInput').value);
+    if (!isNaN(v) && v > 0) { try { localStorage.setItem('impulse_odd_v4', v); } catch(e) {} }
+}
+
+function updateAccuracy() {
+    var matches = getMatches(),
+        rated = matches.filter(function(m) { return m.correct !== null; });
+    var wins = rated.filter(function(m) { return m.correct; }).length;
+    var acc = rated.length ? Math.round(wins / rated.length * 100) : null;
+    var el = document.getElementById('accNum');
+    if (el) {
+        el.textContent = acc !== null ? acc + '%' : '—';
+        el.className = 'acc-num ' + (acc === null ? '' : acc >= 60 ? 'high' : acc >= 50 ? 'medium' : 'low');
+    }
+    document.getElementById('accSub').textContent = rated.length ? wins + ' из ' + rated.length : 'нет данных';
+    updateBankDisplay();
+}
+
+function updateDots() {
+    var container = document.getElementById('pageDots');
+    if (!container) return;
+    var names = ['input', 'history', 'stats', 'report', 'settings'];
+    var active = document.querySelector('.tab.active');
+    var idx = Array.prototype.indexOf.call(document.querySelectorAll('.tab'), active);
+    var html = '';
+    for (var i = 0; i < names.length; i++) {
+        html += '<div class="dot ' + (i === idx ? 'active' : '') + '" onclick="switchTab(\'' + names[i] + '\')" style="cursor:pointer;"></div>';
+    }
+    container.innerHTML = html;
+}
+
+function saveInputData() {
+    var data = {},
+        inputs = document.querySelectorAll('.match-input, .match-input select');
+    for (var i = 0; i < inputs.length; i++) {
+        var el = inputs[i];
+        var m = el.getAttribute('data-match');
+        var f = el.getAttribute('data-field');
+        if (m !== null && f !== null) {
+            if (!data[m]) data[m] = {};
+            data[m][f] = el.value;
+        }
+    }
+    try { localStorage.setItem('impulse_input_data_v4', JSON.stringify(data)); } catch(e) {}
+}
+
+function restoreInputData() {
+    try {
+        var raw = localStorage.getItem('impulse_input_data_v4');
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        var inputs = document.querySelectorAll('.match-input, .match-input select');
+        for (var i = 0; i < inputs.length; i++) {
+            var el = inputs[i];
+            var m = el.getAttribute('data-match');
+            var f = el.getAttribute('data-field');
+            if (m !== null && f !== null && data[m] && data[m][f] !== undefined) {
+                el.value = data[m][f];
+            }
+        }
+        onLeagueChange(0);
+        onLeagueChange(1);
+        calcPreview(0);
+        calcPreview(1);
+    } catch(e) {}
+}
+
+function exportFullJSON() {
+    var data = {
+        matches: getMatches(),
+        leagueAvg: parseFloat(localStorage.getItem('impulse_league_avg_v4')) || 95,
+        threshold: getThreshold(),
+        odd: getOdd(),
+        theme: localStorage.getItem('impulse_theme_v4'),
+        formulaConfig: getFormulaConfig(),
+        aiWeights: hybridAI.weights,
+        settings: settings,
+        voiceConfig: voiceConfig,
+        strategyData: { results: strategyResults, bankrolls: bankrolls },
+        nnWeights: neuralNetwork.weights
+    };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'impulse_backup_v4_' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+}
+
+function importFullJSON(event) {
+    var file = event.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            var data = JSON.parse(e.target.result);
+            if (data.matches && Array.isArray(data.matches)) setMatches(data.matches);
+            if (data.leagueAvg && !isNaN(data.leagueAvg)) { try { localStorage.setItem('impulse_league_avg_v4', data.leagueAvg); } catch(e) {} }
+            if (data.threshold && !isNaN(data.threshold)) { try { localStorage.setItem('impulse_threshold_v4', data.threshold); } catch(e) {} }
+            if (data.odd && !isNaN(data.odd)) { try { localStorage.setItem('impulse_odd_v4', data.odd); } catch(e) {} }
+            if (data.theme) setTheme(data.theme);
+            if (data.aiWeights) { hybridAI.weights = data.aiWeights;
+                hybridAI.saveWeights(); }
+            if (data.settings) { for (var key in data.settings) { if (settings.hasOwnProperty(key)) settings[key] = data.settings[key]; } saveSettings();
+                updateToggles(); }
+            if (data.voiceConfig) { voiceConfig = data.voiceConfig;
+                saveVoiceConfig(); }
+            if (data.strategyData) { strategyResults = data.strategyData.results || {};
+                bankrolls = data.strategyData.bankrolls || {};
+                saveStrategyData(); }
+            if (data.nnWeights) { neuralNetwork.weights = data.nnWeights;
+                neuralNetwork.saveWeights(); }
+            alert('✅ Бэкап восстановлен!');
+            location.reload();
+        } catch(err) { alert('❌ Ошибка: ' + err.message); }
+    };
+    reader.readAsText(file);
+}
+
+function clearAllData() {
+    if (confirm('⚠️ Удалить все данные? Это действие нельзя отменить!')) {
+        try {
+            localStorage.removeItem('impulse_matches_v4');
+            localStorage.removeItem('impulse_input_data_v4');
+            localStorage.removeItem('impulse_strategy_data_v4');
+            localStorage.removeItem('impulse_ai_weights_v4');
+            localStorage.removeItem('impulse_settings');
+            localStorage.removeItem('impulse_voice_config');
+            localStorage.removeItem('impulse_theme_v4');
+            localStorage.removeItem('impulse_threshold_v4');
+            localStorage.removeItem('impulse_odd_v4');
+            localStorage.removeItem('impulse_league_avg_v4');
+            localStorage.removeItem('impulse_formula_config_v4');
+            localStorage.removeItem('impulse_api_config');
+            localStorage.removeItem('impulse_auto_update');
+            localStorage.removeItem('impulse_nn_weights_v1');
+            alert('✅ Все данные очищены');
+            location.reload();
+        } catch(e) { alert('❌ Ошибка: ' + e.message); }
+    }
+}
+
+// ============================================================
+// ИНИЦИАЛИЗАЦИЯ
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    loadSettings();
+    loadVoiceConfig();
+    loadStrategyData();
+    loadApiConfig();
+    loadAutoUpdateSettings();
+    
+    var theme = localStorage.getItem('impulse_theme_v4') || 'dark';
+    setTheme(theme);
+    
+    document.getElementById('leagueAvg').value = getLeagueAvgValue();
+    document.getElementById('thresholdInput').value = getThreshold();
+    document.getElementById('oddInput').value = getOdd();
+    
+    restoreInputData();
+    updateAccuracy();
+    hybridAI.train();
+    updateDots();
+    updateBankDisplay();
+    
+    if (window.speechSynthesis) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = function() {
+            window.speechSynthesis.getVoices();
+        };
+    }
+    
+    requestNotificationPermission();
+    
+    if (apiConfig.key) {
+        startAutoUpdate();
+    }
+    
+    document.getElementById('liveStatus').textContent = '⚡ Live v4.2';
+    
+    console.log('🧠 ИМПУЛЬС AI v4.2 загружен!');
+    console.log('📐 Активная формула:', getFormulaConfig().formula);
+    console.log('🎯 Порог:', getThreshold() + '%');
+    console.log('🎤 Голос:', settings.voice ? 'включен' : 'выключен');
+    console.log('🔔 Уведомления:', settings.notifications ? 'включены' : 'выключены');
+    console.log('🔌 API ключ:', apiConfig.key ? '✅ установлен' : '❌ не установлен');
+    console.log('🧠 Нейросеть:', '✅ активна');
+    console.log('🔄 Авто-обновление:', autoUpdateInterval + ' сек');
+});
+
+// Глобальные функции для onclick
+window.switchTab = switchTab;
+window.switchMatch = switchMatch;
+window.onLeagueChange = onLeagueChange;
+window.calcPreview = calcPreview;
+window.debouncedCalcPreview = debouncedCalcPreview;
+window.runAIAnalysis = runAIAnalysis;
+window.saveMatch = saveMatch;
+window.renderHistory = renderHistory;
+window.renderStats = renderStats;
+window.setTheme = setTheme;
+window.updateLeagueAvg = updateLeagueAvg;
+window.updateThreshold = updateThreshold;
+window.updateOdd = updateOdd;
+window.exportFullJSON = exportFullJSON;
+window.importFullJSON = importFullJSON;
+window.autoDetectLeague = autoDetectLeague;
+window.applyBestFormula = applyBestFormula;
+window.generateDailyReport = generateDailyReport;
+window.setFilter = setFilter;
+window.exportCSV = exportCSV;
+window.toggleSetting = toggleSetting;
+window.toggleVoice = toggleVoice;
+window.testVoice = testVoice;
+window.updateVoiceConfig = updateVoiceConfig;
+window.scheduleReminder = scheduleReminder;
+window.clearAllData = clearAllData;
+window.loadMatchesFromAPI = loadMatchesFromAPI;
+window.saveApiKey = saveApiKey;
+window.saveAutoUpdateInterval = saveAutoUpdateInterval;
+</script>
+</body>
+</html>
